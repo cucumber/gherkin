@@ -24,11 +24,11 @@
 (24:3)TableRow://5:what
 (25:3)TableRow://5:more minimalism
 (26:1)Empty://
-(27:1)TagLine://1:@comment_tag1
+(27:1)TagLine://1:@comment_tag1,15:#a comment
 (28:1)ScenarioLine:()Scenario/comments/
 (29:3)StepLine:(Context)Given /a comment/
 (30:1)Empty://
-(31:1)TagLine://1:@comment_tag#2
+(31:1)TagLine://1:@comment_tag#2,16:#a comment
 (32:1)ScenarioLine:()Scenario/hash in tags/
 (33:3)StepLine:(Context)Given /a comment is preceded by a space/
 (34:1)Empty://

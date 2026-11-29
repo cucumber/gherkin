@@ -19,7 +19,7 @@ class TokenFormatter {
                                                                   toString(token.matchedKeyword)),
                 toString(token.matchedText),
                 toString(token.matchedItems == null ? "" : token.matchedItems.stream()
-                        .map(o ->  o.column + ":" + o.text)
+                        .map(o ->  o.column() + ":" + o.text())
                         .collect(joining(",")))
         );
     }

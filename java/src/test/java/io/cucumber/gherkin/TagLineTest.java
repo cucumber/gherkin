@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Collections;
 import java.util.List;
 
+import static io.cucumber.gherkin.LineSpan.Type.COMMENT;
 import static io.cucumber.gherkin.TagLine.parse;
 import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -74,7 +75,8 @@ class TagLineTest {
         List<LineSpan> gherkinLineSpans = parse(0, "@this @is #acomment", line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
-                new LineSpan(7, "@is")
+                new LineSpan(7, "@is"),
+                new LineSpan(11, "#acomment", COMMENT)
         ), gherkinLineSpans);
     }
 
@@ -83,7 +85,8 @@ class TagLineTest {
         List<LineSpan> gherkinLineSpans = parse(0, "@this @is\u202F#acomment", line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
-                new LineSpan(7, "@is")
+                new LineSpan(7, "@is"),
+                new LineSpan(11, "#acomment", COMMENT)
         ), gherkinLineSpans);
     }
 
@@ -91,7 +94,8 @@ class TagLineTest {
     void finds_tags__comment_inside_tag() throws Exception {
         List<LineSpan> gherkinLineSpans = parse(0, "@comment_tag#2 #a comment", line);
         assertEquals(asList(
-                new LineSpan(1, "@comment_tag#2")
+                new LineSpan(1, "@comment_tag#2"),
+                new LineSpan(16, "#a comment", COMMENT)
         ), gherkinLineSpans);
     }
 
@@ -100,7 +104,8 @@ class TagLineTest {
         List<LineSpan> gherkinLineSpans = parse(0, "@this @is #@a commented tag", line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
-                new LineSpan(7, "@is")
+                new LineSpan(7, "@is"),
+                new LineSpan(11, "#@a commented tag", COMMENT)
         ), gherkinLineSpans);
     }
 
@@ -109,7 +114,8 @@ class TagLineTest {
         List<LineSpan> gherkinLineSpans = parse(0, "@this @is #@a @commented @sequence of tags", line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
-                new LineSpan(7, "@is")
+                new LineSpan(7, "@is"),
+                new LineSpan(11, "#@a @commented @sequence of tags", COMMENT)
         ), gherkinLineSpans);
     }
 
@@ -131,9 +137,9 @@ class TagLineTest {
     void parse_computes_codepoint_column_properly() throws Exception {
         // each emoji here is two chars in UTF-16, but one column in Gherkin
         List<LineSpan> gherkinLineSpans = parse(0, " @😭 @😁 @💺🙄", line);
-        assertEquals(2, gherkinLineSpans.get(0).column);
-        assertEquals(5, gherkinLineSpans.get(1).column);
-        assertEquals(8, gherkinLineSpans.get(2).column);
+        assertEquals(2, gherkinLineSpans.get(0).column());
+        assertEquals(5, gherkinLineSpans.get(1).column());
+        assertEquals(8, gherkinLineSpans.get(2).column());
     }
 
 }

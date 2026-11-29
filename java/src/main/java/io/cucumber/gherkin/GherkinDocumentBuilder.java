@@ -120,10 +120,11 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
             case ScenarioDefinition -> {
                 AstNode scenarioNode = node.getRequiredSingle(RuleType.Scenario);
                 Token scenarioLine = scenarioNode.getToken(TokenType.ScenarioLine);
-
+                TagsAndComments tagsAndComments = getTagsAndComments(node);
+                comments.addAll(tagsAndComments.comments);
                 yield new Scenario(
                         scenarioLine.location,
-                        getTags(node),
+                        tagsAndComments.tags,
                         scenarioLine.getRequiredMatchedKeyword(),
                         scenarioLine.getRequiredMatchedText(),
                         getDescription(scenarioNode),
@@ -147,9 +148,11 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
                     tableBody = Collections.emptyList();
                 }
 
+                TagsAndComments tagsAndComments = getTagsAndComments(node);
+                comments.addAll(tagsAndComments.comments);
                 yield new Examples(
                         examplesLine.location,
-                        getTags(node),
+                        tagsAndComments.tags,
                         examplesLine.getRequiredMatchedKeyword(),
                         examplesLine.getRequiredMatchedText(),
                         getDescription(examplesNode),
@@ -170,7 +173,8 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
             }
             case Feature -> {
                 AstNode header = node.getRequiredSingle(RuleType.FeatureHeader);
-                List<Tag> tags = getTags(header);
+                TagsAndComments tagsAndComments = getTagsAndComments(header);
+                comments.addAll(tagsAndComments.comments);
                 Token featureLine = header.getToken(TokenType.FeatureLine);
 
                 List<FeatureChild> children = new ArrayList<>();
@@ -188,7 +192,7 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
 
                 yield new Feature(
                         featureLine.location,
-                        tags,
+                        tagsAndComments.tags,
                         featureLine.getRequiredMatchedLanguage(),
                         featureLine.getRequiredMatchedKeyword(),
                         featureLine.getRequiredMatchedText(),
@@ -201,7 +205,8 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
                 Token ruleLine = header.getToken(TokenType.RuleLine);
 
                 List<RuleChild> children = new ArrayList<>();
-                List<Tag> tags = getTags(header);
+                TagsAndComments tagsAndComments = getTagsAndComments(header);
+                comments.addAll(tagsAndComments.comments);
 
                 // Background is an optional element of a Feature, so can be null
                 Background background = node.getSingle(RuleType.Background);
@@ -215,7 +220,7 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
 
                 yield new Rule(
                         ruleLine.location,
-                        tags,
+                        tagsAndComments.tags,
                         ruleLine.getRequiredMatchedKeyword(),
                         ruleLine.getRequiredMatchedText(),
                         getDescription(header),
@@ -290,8 +295,8 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
         for (int i = 0; i < itemSize; i++) {
             LineSpan cellItem = matchedItems.get(i);
             TableCell tableCell = new TableCell(
-                    atColumn(token.location, cellItem.column),
-                    cellItem.text
+                    atColumn(token.location, cellItem.column()),
+                    cellItem.text()
             );
             cells.add(tableCell);
         }
@@ -306,24 +311,29 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
         return node.getSingle(RuleType.Description, "");
     }
 
-    private List<Tag> getTags(AstNode node) {
+    private TagsAndComments getTagsAndComments(AstNode node) {
         AstNode tagsNode = node.getSingle(RuleType.Tags);
         // tags are optional
         if (tagsNode == null) {
-            return new ArrayList<>(0);
+            return new TagsAndComments(new ArrayList<>(0), new ArrayList<>(0));
         }
 
         List<Token> tokens = tagsNode.getTokens(TokenType.TagLine);
         List<Tag> tags = new ArrayList<>();
+        List<Comment> comments = new ArrayList<>(1);
         for (Token token : tokens) {
             List<LineSpan> matchedItems = token.matchedItems;
             if (matchedItems != null) {
-                for (LineSpan tagItem : matchedItems) {
-                    tags.add(new Tag(atColumn(token.location, tagItem.column), tagItem.text, idGenerator.newId()));
+                for (LineSpan item : matchedItems) {
+                    var location = atColumn(token.location, item.column());
+                    switch (item.type()) {
+                        case COMMENT -> comments.add(new Comment(location, item.text()));
+                        case OTHER -> tags.add(new Tag(location, item.text(), idGenerator.newId()));
+                    }
                 }
             }
         }
-        return tags;
+        return new TagsAndComments(tags, comments);
     }
 
     @Override
@@ -331,4 +341,7 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
         return requiredCurrentNode().getRequiredSingle(RuleType.GherkinDocument);
     }
 
+    record TagsAndComments(List<Tag> tags, List<Comment> comments){
+
+    }
 }

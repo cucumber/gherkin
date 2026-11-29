@@ -24,7 +24,7 @@ final class TagLine {
         // text
         int indexStartCurrentTag = 0;
         int indexEndOfLine = 1;
-        while (indexEndOfLine < textLength && !(text.charAt(indexEndOfLine) == COMMENT_PREFIX_CHAR && isWhitespace(text.charAt(indexEndOfLine - 1)))) {
+        while (indexEndOfLine < textLength && commentStartAt(text, indexEndOfLine)) {
             indexEndOfLine++;
         }
 
@@ -59,13 +59,35 @@ final class TagLine {
                 }
                 // build the line span
                 String token = text.substring(indexStartCurrentTag, indexEndCurrentTag);
-                tags.add(new LineSpan(column, token));
+                tags.add(new LineSpan(column, token, LineSpan.Type.OTHER));
             }
 
             // setup for the next tag
             indexStartCurrentTag = indexStartNextTag;
         }
+
+        if (indexEndOfLine < textLength) {
+            // look for the comment
+            int indexStartComment = indexStartCurrentTag;
+            while (indexStartComment < textLength && commentStartAt(text, indexStartComment)) {
+                indexStartComment++;
+            }
+
+            if (indexStartComment < textLength) {
+                // totalCodePointCount is updated incrementally
+                totalCodePointCount += text.codePointCount(indexStartPreviousTag, indexStartComment);
+                // build the line span for a comment
+                int column = indent + totalCodePointCount + COLUMN_OFFSET;
+                String token = text.substring(indexStartCurrentTag, textLength);
+                tags.add(new LineSpan(column, token, LineSpan.Type.COMMENT));
+            }
+        }
+
         return tags;
+    }
+
+    private static boolean commentStartAt(String text, int index) {
+        return !(text.charAt(index) == COMMENT_PREFIX_CHAR && isWhitespace(text.charAt(index - 1)));
     }
 
 }

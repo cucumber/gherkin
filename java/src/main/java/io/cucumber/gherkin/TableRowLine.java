@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.PrimitiveIterator;
 
+import static io.cucumber.gherkin.LineSpan.Type.OTHER;
 import static io.cucumber.gherkin.Locations.COLUMN_OFFSET;
 import static io.cucumber.gherkin.StringUtils.trimAndIndentKeepNewLines;
 
@@ -42,7 +43,7 @@ final class TableRowLine {
                     } else {
                         StringUtils.IndentedText trimmedCellIndent = trimAndIndentKeepNewLines(cellBuilder);
                         int column = indent + cellStart + trimmedCellIndent.getIndent() + COLUMN_OFFSET;
-                        lineSpans.add(new LineSpan(column, trimmedCellIndent.getText()));
+                        lineSpans.add(new LineSpan(column, trimmedCellIndent.getText(), OTHER));
                     }
                     // reuse instance rather than creating a new one is faster
                     cellBuilder.setLength(0);
