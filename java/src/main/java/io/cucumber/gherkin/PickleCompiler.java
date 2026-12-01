@@ -75,7 +75,7 @@ public final class PickleCompiler {
         Feature feature = gherkinDocument.getFeature().get();
         String language = feature.getLanguage();
         var uri = gherkinDocument.getUri()
-                .orElseThrow(() -> new IllegalArgumentException("GherkinDocument.uri must be present"));
+                .orElseThrow(() -> new IllegalArgumentException("gherkinDocument.uri must be present"));
 
         compileFeature(pickles, feature, language, uri);
         return pickles;
