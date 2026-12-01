@@ -16,7 +16,7 @@ class TagLineTest {
 
     @Test
     void allows_any_non_space_characters_in_a_tag() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(3, "@foo:bar  @zap\uD83E\uDD52yo", line);
+        List<LineSpan> gherkinLineSpans = parse(3, "@foo:bar  @zap\uD83E\uDD52yo", null, line);
 
         assertEquals(asList(
                 new LineSpan(4, "@foo:bar"),
@@ -26,7 +26,7 @@ class TagLineTest {
 
     @Test
     void finds_tags() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@this @is @a @tag", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@this @is @a @tag", null, line);
 
         assertEquals(asList(
                 new LineSpan(1, "@this"),
@@ -38,29 +38,29 @@ class TagLineTest {
 
     @Test
     void throws_on_tags_with_spaces() {
-        assertThrows(ParserException.class, () -> parse(0, "@this @is @a space separated @tag", line));
+        assertThrows(ParserException.class, () -> parse(0, "@this @is @a space separated @tag", null, line));
     }
 
     @Test
     void throws_on_tags_with_leading_spaces() {
-        assertThrows(ParserException.class, () -> parse(0, "@ leadingSpace", line));
+        assertThrows(ParserException.class, () -> parse(0, "@ leadingSpace", null, line));
     }
 
     @Test
     void ignores_empty_tag() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@", null, line);
         assertEquals(Collections.emptyList(), gherkinLineSpans);
     }
 
     @Test
     void ignores_empty_tags() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@@", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@@", null, line);
         assertEquals(Collections.emptyList(), gherkinLineSpans);
     }
 
     @Test
     void finds_tags__trim_whitespace() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(4, "@this @is  @a @tag", line);
+        List<LineSpan> gherkinLineSpans = parse(4, "@this @is  @a @tag", null, line);
         assertEquals(asList(
                 new LineSpan(5, "@this"),
                 new LineSpan(11, "@is"),
@@ -71,7 +71,7 @@ class TagLineTest {
 
     @Test
     void finds_tags__comment_after_tag() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@this @is #acomment", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@this @is #acomment", null, line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
                 new LineSpan(7, "@is")
@@ -80,7 +80,7 @@ class TagLineTest {
 
     @Test
     void finds_tags__comment_inside_tag_preceded_by_nbsp() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@this @is\u202F#acomment", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@this @is\u202F#acomment", null, line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
                 new LineSpan(7, "@is")
@@ -89,7 +89,7 @@ class TagLineTest {
 
     @Test
     void finds_tags__comment_inside_tag() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@comment_tag#2 #a comment", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@comment_tag#2 #a comment", null, line);
         assertEquals(asList(
                 new LineSpan(1, "@comment_tag#2")
         ), gherkinLineSpans);
@@ -97,7 +97,7 @@ class TagLineTest {
 
     @Test
     void finds_tags__commented_before_tag() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@this @is #@a commented tag", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@this @is #@a commented tag", null, line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
                 new LineSpan(7, "@is")
@@ -106,7 +106,7 @@ class TagLineTest {
 
     @Test
     void finds_tags__commented_multiple_tags() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@this @is #@a @commented @sequence of tags", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@this @is #@a @commented @sequence of tags", null, line);
         assertEquals(asList(
                 new LineSpan(1, "@this"),
                 new LineSpan(7, "@is")
@@ -115,7 +115,7 @@ class TagLineTest {
 
     @Test
     void finds_tags_with_number() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "@ISSUE#123", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "@ISSUE#123", null, line);
         assertEquals(asList(
                 new LineSpan(1, "@ISSUE#123")
         ), gherkinLineSpans);
@@ -123,17 +123,17 @@ class TagLineTest {
 
     @Test
     void parse_returns_empty_list_when_empty_line() throws Exception {
-        List<LineSpan> gherkinLineSpans = parse(0, "", line);
+        List<LineSpan> gherkinLineSpans = parse(0, "", null, line);
         assertEquals(Collections.emptyList(), gherkinLineSpans);
     }
 
     @Test
     void parse_computes_codepoint_column_properly() throws Exception {
         // each emoji here is two chars in UTF-16, but one column in Gherkin
-        List<LineSpan> gherkinLineSpans = parse(0, " @😭 @😁 @💺🙄", line);
-        assertEquals(2, gherkinLineSpans.get(0).column);
-        assertEquals(5, gherkinLineSpans.get(1).column);
-        assertEquals(8, gherkinLineSpans.get(2).column);
+        List<LineSpan> gherkinLineSpans = parse(0, " @😭 @😁 @💺🙄", null, line);
+        assertEquals(2, gherkinLineSpans.get(0).column());
+        assertEquals(5, gherkinLineSpans.get(1).column());
+        assertEquals(8, gherkinLineSpans.get(2).column());
     }
 
 }

@@ -1,7 +1,6 @@
 package io.cucumber.gherkin;
 
 import io.cucumber.gherkin.Parser.TokenMatcher;
-import io.cucumber.gherkin.ParserError.NoSuchLanguage;
 import io.cucumber.messages.types.Location;
 import io.cucumber.messages.types.StepKeywordType;
 import org.jspecify.annotations.Nullable;
@@ -27,7 +26,6 @@ import static java.util.Objects.requireNonNull;
 final class GherkinTokenMatcher implements TokenMatcher {
 
     private static final Pattern LANGUAGE_PATTERN = Pattern.compile("^#\\s*language\\s*:\\s*([a-zA-Z\\-_]+)\\s*$");
-    private final String defaultLanguage;
     // Expect at most two languages, the default language and one other
     private final Map<String, KeywordMatcher> activeKeywordMatchers = new HashMap<>(2);
     private @Nullable String currentLanguage;
@@ -35,32 +33,24 @@ final class GherkinTokenMatcher implements TokenMatcher {
     private @Nullable String activeDocStringSeparator = null;
     private int indentToRemove = 0;
 
-    GherkinTokenMatcher(String defaultLanguage) {
-        this.defaultLanguage = defaultLanguage;
-        reset();
-    }
-
     GherkinTokenMatcher() {
         this(DEFAULT_LANGUAGE);
     }
 
-    @Override
-    public void reset() {
-        // TODO performance: reset() is called once in the constructor and once for each file (Parser.parse()). 
-        // It could be called only once, but there is no measurable impact with the profiler
+    GherkinTokenMatcher(String defaultLanguage) {
         activeDocStringSeparator = null;
         indentToRemove = 0;
         currentLanguage = defaultLanguage;
         currentKeywordMatcher = requireNonNull(findKeywordMatcher(defaultLanguage));
     }
 
-    private void setLanguageMatched(String language, @Nullable Location location) throws ParserException {
+    private void setLanguageMatched(String language, @Nullable String uri, @Nullable Location location) throws ParserException {
         if (language.equals(currentLanguage)) {
             return;
         }
         var keywordMatcher = findKeywordMatcher(language);
         if (keywordMatcher == null) {
-            throw new ParserException(new NoSuchLanguage(language, location));
+            throw new ParserException(ParseErrors.createNoSuchLanguage(language, uri, location));
         }
         currentLanguage = language;
         currentKeywordMatcher = keywordMatcher;
@@ -129,7 +119,7 @@ final class GherkinTokenMatcher implements TokenMatcher {
         }
         String language = matcher.group(1);
         setTokenMatched(token, TokenType.Language, language, null, line.getIndent(), null, null);
-        setLanguageMatched(language, token.location);
+        setLanguageMatched(language, token.uri, token.location);
         return true;
     }
 
@@ -139,7 +129,7 @@ final class GherkinTokenMatcher implements TokenMatcher {
         if (!line.startsWith(TAG_PREFIX_CHAR)) {
             return false;
         }
-        List<LineSpan> tags = TagLine.parse(line.getIndent(), line.getText(), token.location);
+        List<LineSpan> tags = TagLine.parse(line.getIndent(), line.getText(), token.uri, token.location);
         setTokenMatched(token, TokenType.TagLine, null, null, line.getIndent(), null, tags);
         return true;
     }

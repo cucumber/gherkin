@@ -10,11 +10,18 @@ class ParserTest {
 
     @Test
     void change_default_language() throws Exception {
-        GherkinTokenMatcher matcher = new GherkinTokenMatcher("no");
         IdGenerator idGenerator = new IncrementingIdGenerator();
-        Parser<GherkinDocument> parser = new Parser<>(new GherkinDocumentBuilder(idGenerator, "test.feature"));
+        Parser<GherkinDocument> parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
+        var gherkinDocumentEn = parser.parse("i18n.feature", """
+                # language: en
+                Feature: i18n support
+                """);
+        assertEquals("en", gherkinDocumentEn.getFeature().get().getLanguage());
 
-        GherkinDocument gherkinDocument = parser.parse("Egenskap: i18n support\n", matcher, "test.feature");
-        assertEquals("no", gherkinDocument.getFeature().get().getLanguage());
+        var gherkinDocumentNo = parser.parse("i18n.feature", """
+                # language: no
+                Egenskap: i18n support
+                """);
+        assertEquals("no", gherkinDocumentNo.getFeature().get().getLanguage());
     }
 }

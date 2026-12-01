@@ -2,6 +2,8 @@
 
 # Gherkin for Java
 
-Gherkin parser/compiler for Java.
+Gherkin parser for Java.
 
-See [GherkinTest](src/test/java/io/cucumber/gherkin/GherkinParserTest.java) for sample usage.
+### Usage
+
+See [GherkinDocumentParser](src/test/java/io/cucumber/gherkin/GherkinDocumentParser.java) for sample usage.

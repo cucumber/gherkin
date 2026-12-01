@@ -15,20 +15,26 @@ import static io.cucumber.gherkin.Token.createGherkinLine;
 final class TokenScanner {
 
     private final Iterator<String> reader;
+    private final String uri;
     private int lineNumber;
 
-    TokenScanner(String source) {
+    TokenScanner(String uri, String source) {
+        this.uri = uri;
         this.reader = source.lines().iterator();
+    }
+
+    String uri() {
+        return uri;
     }
 
     Token read() {
         if (reader.hasNext()) {
             String rawText = reader.next();
             Location location = Locations.atLine(++lineNumber);
-            return createGherkinLine(rawText, location);
+            return createGherkinLine(rawText, uri, location);
         }
         // Don't optimistically increment the line number
         Location location = Locations.atLine(++lineNumber);
-        return createEOF(location);
+        return createEOF(uri, location);
     }
 }

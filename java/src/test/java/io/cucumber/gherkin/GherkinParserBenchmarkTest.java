@@ -1,6 +1,6 @@
 package io.cucumber.gherkin;
 
-import io.cucumber.messages.types.Envelope;
+import io.cucumber.messages.types.GherkinDocument;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.openjdk.jmh.annotations.Benchmark;
@@ -11,14 +11,13 @@ import org.openjdk.jmh.runner.options.OptionsBuilder;
 
 import java.io.IOException;
 import java.nio.file.Paths;
-import java.util.stream.Stream;
 
 public final class GherkinParserBenchmarkTest {
     
     @Benchmark
     @SuppressWarnings("UnusedReturnValue")
-    public Stream<Envelope> benchmark() throws IOException {
-        GherkinParser gherkinParser = GherkinParser.builder()
+    public GherkinDocument benchmark() throws IOException, ParserException {
+        GherkinDocumentParser gherkinParser = GherkinDocumentParser.builder()
                 .idGenerator(new IncrementingIdGenerator())
                 .build();
         return gherkinParser.parse(Paths.get("../testdata/good/very_long.feature"));
@@ -40,7 +39,7 @@ public final class GherkinParserBenchmarkTest {
      * Ensures we don't break the parse method in CI.
      */
     @Test
-    public void testBenchmark() throws IOException {
+    public void testBenchmark() throws IOException, ParserException {
         benchmark();
     }
 
@@ -49,7 +48,7 @@ public final class GherkinParserBenchmarkTest {
      */
     @Test
     @Disabled
-    public void profileBenchmark() throws IOException {
+    public void profileBenchmark() throws IOException, ParserException {
         for (int i = 0; i < 10_000; i++) {
             benchmark();
         }

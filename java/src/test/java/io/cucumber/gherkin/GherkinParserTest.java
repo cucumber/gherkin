@@ -23,6 +23,7 @@ import static io.cucumber.messages.types.SourceMediaType.TEXT_X_CUCUMBER_GHERKIN
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Deprecated
 class GherkinParserTest {
 
     final String feature = """

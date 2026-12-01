@@ -79,9 +79,25 @@ Alternatively, you can use the lower level parser and compiler. Some usage examp
 #### Java
 
 ```java
-Path path = Paths.get("../testdata/good/minimal.feature");
-GherkinParser parser = GherkinParser.builder().build();
-Stream<Envelope> pickles = parser.parse(envelope).filter(envelope -> envelope.getPickle().isPresent());
+try {
+    var path = Path.of("../testdata/good/minimal.feature");
+    
+    var sourceParser = SourceParser.builder().build();
+    var source = sourceParser.parse(path);
+    
+    var gherkinDocumentParser = GherkinDocumentParser.builder().build();
+    var gherkinDocument = gherkinDocumentParser.parse(source);
+    
+    var pickleCompiler = PickleCompiler.builder().build();
+    var pickles = pickleCompiler.compile(gherkinDocument);
+    
+    // Use source, gherkinDocument and pickles
+    
+} catch (ParserException e) {
+    var parseErrors = e.getParseErrors();
+
+    // Use parseErrors
+}
 ```
 
 #### C#
