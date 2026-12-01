@@ -11,6 +11,7 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 - [c] Fixed the size of struct Utf8Bytes to fit all 6 bytes of Utf8 byte sequences allowed by older specs.
 - [c] Fix heap buffer overflow in `create_multi_line_text_from_tokens` when description lines only contain blank characters ([#729](https://github.com/cucumber/gherkin/pull/729), [#728](https://github.com/cucumber/gherkin/pull/728))
 - [Java] Provide imperative API for parsing Gherkin documents ([#768](https://github.com/cucumber/gherkin/pull/768))
+- [PHP] Replace placeholders in examples with first matching column ([#769](https://github.com/cucumber/gherkin/pull/769))
 
 ### Deprecated
 - [Java] Deprecated `GherkinParser` in favor of `SourceParser`, `GherkinDocumentParser`, and `PickleCompiler` ([#768](https://github.com/cucumber/gherkin/pull/768))

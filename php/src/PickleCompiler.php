@@ -229,7 +229,16 @@ final class PickleCompiler
         $variables = array_map(fn ($c) => '<'.$c->value.'>', $variableCells);
         $values = array_map(fn ($c) => $c->value, $valueCells);
 
-        $replacements = array_combine($variables, $values);
+        $replacements = [];
+
+        $length = count($variables);
+        for ($i = 0; $i < $length; $i++) {
+            $variable = $variables[$i];
+            // Use first column from the table
+            if (!array_key_exists($variable, $replacements)) {
+                $replacements[$variable] = $values[$i];
+            }
+        }
 
         return StringUtils::replace($name, $replacements);
     }
