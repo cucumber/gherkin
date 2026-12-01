@@ -13,8 +13,6 @@ on:
       - gherkin-languages.json
       - .github/**
   pull_request:
-    branches:
-      - main
     paths:
       - dart/**
       - testdata/**
