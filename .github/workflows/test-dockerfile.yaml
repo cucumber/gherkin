@@ -10,8 +10,6 @@ on:
     paths:
       - Dockerfile
   pull_request:
-    branches:
-      - main
     paths:
       - Dockerfile
 
