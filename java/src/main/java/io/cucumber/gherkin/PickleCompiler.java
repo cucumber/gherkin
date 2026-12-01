@@ -43,6 +43,9 @@ import static java.util.Objects.requireNonNull;
  * <p>Pickles are a compiled set of examples and scenarios with the syntactic
  * sugar removed. These can be used to execute individual scenarios without
  * referring to the Gherkin document.
+ *
+ * @see SourceParser
+ * @see PickleCompiler
  */
 public final class PickleCompiler {
 

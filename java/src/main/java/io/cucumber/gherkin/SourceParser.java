@@ -20,6 +20,9 @@ import static java.util.Objects.requireNonNull;
  *
  * <p>Note: Gherkin documents are assumed to be UTF-8 encoded by default. The
  * use of this pragma is discouraged.
+ *
+ * @see GherkinDocumentParser
+ * @see PickleCompiler
  */
 public final class SourceParser {
 
