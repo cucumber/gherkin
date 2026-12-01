@@ -59,57 +59,43 @@ class GherkinDocumentBuilder implements Builder<messages.GherkinDocument> {
   @override
   void startRule(RuleType ruleType) => _stack.addLast(AstNode(ruleType));
 
-  Object? _transformNode(AstNode node) {
-    switch (node.ruleType) {
-      case RuleType.step:
-        return _createStep(node);
-      case RuleType.docString:
-        return _createDocString(node);
-      case RuleType.dataTable:
-        return _createDataTable(node);
-      case RuleType.background:
-        return _createBackground(node);
-      case RuleType.scenarioDefinition:
-        return _createScenario(node);
-      case RuleType.examplesDefinition:
-        return _createExamplesDefinition(node);
-      case RuleType.examplesTable:
-        return _getTableRows(node);
-      case RuleType.description:
-        return _createDescription(node);
-      case RuleType.feature:
-        return _createFeature(node);
-      case RuleType.rule:
-        return _createRule(node);
-      case RuleType.gherkinDocument:
-        return _createGherkinDocument(node);
-      case RuleType.none:
-      case RuleType.eOF:
-      case RuleType.empty:
-      case RuleType.comment:
-      case RuleType.tagLine:
-      case RuleType.featureLine:
-      case RuleType.ruleLine:
-      case RuleType.backgroundLine:
-      case RuleType.scenarioLine:
-      case RuleType.examplesLine:
-      case RuleType.stepLine:
-      case RuleType.docStringSeparator:
-      case RuleType.tableRow:
-      case RuleType.language:
-      case RuleType.other:
-      case RuleType.featureHeader:
-      case RuleType.ruleHeader:
-      case RuleType.scenario:
-      case RuleType.examples:
-      case RuleType.stepArg:
-      case RuleType.dataTableAndMaybeDocString:
-      case RuleType.docStringAndMaybeDataTable:
-      case RuleType.tags:
-      case RuleType.descriptionHelper:
-        return node;
-    }
-  }
+  Object? _transformNode(AstNode node) => switch (node.ruleType) {
+    RuleType.step => _createStep(node),
+    RuleType.docString => _createDocString(node),
+    RuleType.dataTable => _createDataTable(node),
+    RuleType.background => _createBackground(node),
+    RuleType.scenarioDefinition => _createScenario(node),
+    RuleType.examplesDefinition => _createExamplesDefinition(node),
+    RuleType.examplesTable => _getTableRows(node),
+    RuleType.description => _createDescription(node),
+    RuleType.feature => _createFeature(node),
+    RuleType.rule => _createRule(node),
+    RuleType.gherkinDocument => _createGherkinDocument(node),
+    RuleType.backgroundLine ||
+    RuleType.comment ||
+    RuleType.dataTableAndMaybeDocString ||
+    RuleType.descriptionHelper ||
+    RuleType.docStringAndMaybeDataTable ||
+    RuleType.docStringSeparator ||
+    RuleType.empty ||
+    RuleType.eOF ||
+    RuleType.examples ||
+    RuleType.examplesLine ||
+    RuleType.featureHeader ||
+    RuleType.featureLine ||
+    RuleType.language ||
+    RuleType.none ||
+    RuleType.other ||
+    RuleType.ruleHeader ||
+    RuleType.ruleLine ||
+    RuleType.scenario ||
+    RuleType.scenarioLine ||
+    RuleType.stepArg ||
+    RuleType.stepLine ||
+    RuleType.tableRow ||
+    RuleType.tagLine ||
+    RuleType.tags => node,
+  };
 
   messages.Step _createStep(AstNode node) {
     final stepLine = node.getToken(TokenType.stepLine)!;
