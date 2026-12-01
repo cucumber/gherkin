@@ -21,6 +21,10 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 - [c] Require closing '>' when matching scenario outline placeholders ([#761](https://github.com/cucumber/gherkin/pull/761))
 - [PHP] Replace placeholders in examples with first matching column ([#769](https://github.com/cucumber/gherkin/pull/769))
 
+### Security
+- [c] Published [GHSA-vg2q-c5h3-99j2](https://github.com/cucumber/gherkin/security/advisories/GHSA-vg2q-c5h3-99j2)
+- [c] Published [GHSA-p9fv-m5cg-jvvm](https://github.com/cucumber/gherkin/security/advisories/GHSA-p9fv-m5cg-jvvm)
+
 ## [43.0.0] - 2026-11-13
 ### Changed
 - [cpp] BREAKING CHANGE: Updated coding style, breaks includes, class and member names.  ([#673](https://github.com/cucumber/gherkin/pull/673))
