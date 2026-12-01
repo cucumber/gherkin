@@ -1,7 +1,6 @@
 package io.cucumber.gherkin;
 
 import io.cucumber.messages.types.Location;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Iterator;
 
@@ -16,15 +15,15 @@ import static io.cucumber.gherkin.Token.createGherkinLine;
 final class TokenScanner {
 
     private final Iterator<String> reader;
-    private final @Nullable String uri;
+    private final String uri;
     private int lineNumber;
 
-    TokenScanner(@Nullable String uri, String source) {
+    TokenScanner(String uri, String source) {
         this.uri = uri;
         this.reader = source.lines().iterator();
     }
 
-    @Nullable String uri() {
+    String uri() {
         return uri;
     }
 

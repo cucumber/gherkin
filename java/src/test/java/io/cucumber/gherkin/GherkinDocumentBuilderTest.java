@@ -24,8 +24,8 @@ class GherkinDocumentBuilderTest {
     void is_reusable() throws Exception {
         var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
 
-        GherkinDocument d1 = parser.parse("Feature: 1");
-        GherkinDocument d2 = parser.parse("Feature: 2");
+        GherkinDocument d1 = parser.parse("1.feature", "Feature: 1");
+        GherkinDocument d2 = parser.parse("2.feature", "Feature: 2");
 
         assertEquals("1", d1.getFeature().get().getName());
         assertEquals("2", d2.getFeature().get().getName());
@@ -73,7 +73,7 @@ class GherkinDocumentBuilderTest {
     @Test
     void parses_just_comments() throws Exception {
         var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-        GherkinDocument doc = parser.parse("# Just a comment");
+        GherkinDocument doc = parser.parse("test.feature", "# Just a comment");
         List<Comment> children = doc.getComments();
         assertEquals(1, children.size());
     }
@@ -81,7 +81,7 @@ class GherkinDocumentBuilderTest {
     @Test
     void sets_empty_table_cells() throws Exception {
         var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-        GherkinDocument doc = parser.parse("""
+        GherkinDocument doc = parser.parse("test.feature", """
                 Feature:
                   Scenario:
                     Given a table
@@ -102,7 +102,7 @@ class GherkinDocumentBuilderTest {
         var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
 
         // When
-        ParserException compositeParserException = assertThrows(ParserException.class, () -> parser.parse("""
+        ParserException compositeParserException = assertThrows(ParserException.class, () -> parser.parse("test.feature", """
                 Feature:
                   Scenario:
                     Given a table

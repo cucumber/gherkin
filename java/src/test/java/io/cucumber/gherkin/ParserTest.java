@@ -12,13 +12,13 @@ class ParserTest {
     void change_default_language() throws Exception {
         IdGenerator idGenerator = new IncrementingIdGenerator();
         Parser<GherkinDocument> parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-        var gherkinDocumentEn = parser.parse("""
+        var gherkinDocumentEn = parser.parse("i18n.feature", """
                 # language: en
                 Feature: i18n support
                 """);
         assertEquals("en", gherkinDocumentEn.getFeature().get().getLanguage());
 
-        var gherkinDocumentNo = parser.parse("""
+        var gherkinDocumentNo = parser.parse("i18n.feature", """
                 # language: no
                 Egenskap: i18n support
                 """);

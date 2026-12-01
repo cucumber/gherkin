@@ -2,7 +2,6 @@ package io.cucumber.gherkin;
 
 import io.cucumber.messages.types.GherkinDocument;
 import io.cucumber.messages.types.Source;
-import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -54,7 +53,7 @@ public final class GherkinDocumentParser {
         return parse(uri, withEncodingFromSource);
     }
 
-    private GherkinDocument parse(@Nullable String uri, String data) throws ParserException {
+    private GherkinDocument parse(String uri, String data) throws ParserException {
         return parser.parse(uri, data);
     }
 

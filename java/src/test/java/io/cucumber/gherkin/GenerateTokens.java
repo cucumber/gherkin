@@ -24,7 +24,7 @@ public final class GenerateTokens {
         try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(out, UTF_8))) {
             for (String fileName : args) {
                 String bytes = readString(Paths.get(fileName), UTF_8);
-                String result = parser.parse(bytes);
+                String result = parser.parse(fileName, bytes);
                 writer.print(result);
             }
         }
