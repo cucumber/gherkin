@@ -8,18 +8,13 @@ class GherkinLine {
   GherkinLine(this._lineText, this._lineNumber)
     : _trimmedLineText = _lineText.trimLeft();
 
-  static const int _offset = 1;
+  static const int _pipe = 0x7c;
+  static const int _backslash = 0x5c;
 
   static final RegExp _commentSuffix = RegExp(r'\s' + commentPrefix);
 
   static final RegExp _nonWhitespaceToken = RegExp(r'^\S+$');
 
-  static final RegExp _leadingHorizontalWhitespace = RegExp(
-    r'^[ \t\x0B\f\r\x85\xA0]+',
-  );
-  static final RegExp _trailingHorizontalWhitespace = RegExp(
-    r'[ \t\x0B\f\r\x85\xA0]+$',
-  );
   static final RegExp _trailingWhitespace = RegExp(
     r'[ \t\n\x0B\f\r\x85\xA0]+$',
   );
@@ -97,58 +92,59 @@ class GherkinLine {
   /// unescaped inside a cell. Surrounding horizontal whitespace is removed.
   Iterable<GherkinLineSpan> get tableCells {
     final lineSpans = <GherkinLineSpan>[];
-    var cellBuffer = StringBuffer();
-    var beforeFirst = true;
-    var col = 0;
-    var cellStart = 0;
-    var escape = false;
-    for (final rune in _lineText.runes) {
-      final chr = String.fromCharCode(rune);
-      if (escape) {
-        switch (chr) {
-          case 'n':
-            cellBuffer.write('\n');
-          case r'\':
-            cellBuffer.write(r'\');
-          case tableCellSeparator:
-            cellBuffer.write('|');
-          default:
-            cellBuffer
-              ..write(r'\')
-              ..write(chr);
-        }
-        escape = false;
-      } else {
-        switch (chr) {
-          case r'\':
-            escape = true;
-          case tableCellSeparator:
-            if (beforeFirst) {
-              beforeFirst = false;
-            } else {
-              final cell = cellBuffer.toString();
-              final leftTrimmedCell = cell.replaceAll(
-                _leadingHorizontalWhitespace,
-                '',
-              );
-              final cellIndent = cell.length - leftTrimmedCell.length;
-              final column = cellStart + cellIndent + _offset;
-              final text = leftTrimmedCell.replaceAll(
-                _trailingHorizontalWhitespace,
-                '',
-              );
-              lineSpans.add(GherkinLineSpan(column, text));
-            }
-            cellBuffer = StringBuffer();
-            cellStart = col + 1;
-          default:
-            cellBuffer.write(chr);
-        }
+    // Substrings use UTF-16 offsets; source columns count Unicode runes.
+    final runes = _lineText.runes.iterator;
+    var column = 0;
+    var cellStart = -1;
+    var cellColumn = 0;
+    var hasEscape = false;
+    while (runes.moveNext()) {
+      column++;
+      if (runes.current == _backslash) {
+        hasEscape = true;
+        if (runes.moveNext()) column++;
+        continue;
       }
-      col++;
+      if (runes.current != _pipe) continue;
+
+      if (cellStart >= 0) {
+        var start = cellStart;
+        var end = runes.rawIndex;
+        while (start < end && _isCellWhitespace(_lineText.codeUnitAt(start))) {
+          start++;
+        }
+        while (end > start &&
+            _isCellWhitespace(_lineText.codeUnitAt(end - 1))) {
+          end--;
+        }
+        final text = _lineText.substring(start, end);
+        lineSpans.add(
+          GherkinLineSpan(
+            cellColumn + (start - cellStart),
+            hasEscape
+                ? text.replaceAllMapped(_cellEscape, _unescapeCell)
+                : text,
+          ),
+        );
+      }
+      cellStart = runes.rawIndex + 1;
+      cellColumn = column + 1;
+      hasEscape = false;
     }
     return lineSpans;
   }
+
+  static bool _isCellWhitespace(int code) =>
+      code == 0x20 ||
+      code == 0x09 ||
+      (code >= 0x0b && code <= 0x0d) ||
+      code == 0x85 ||
+      code == 0xa0;
+
+  static final RegExp _cellEscape = RegExp(r'\\([n\\|])');
+
+  static String _unescapeCell(Match match) =>
+      match[1] == 'n' ? '\n' : match[1]!;
 }
 
 /// A text span on a [GherkinLine], located by column.
