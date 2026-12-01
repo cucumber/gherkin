@@ -1,6 +1,6 @@
 # Changelog
 
-## 43.0.0
+## 43.1.0
 
 See the repository root [CHANGELOG.md](https://github.com/cucumber/gherkin/blob/main/CHANGELOG.md).
 

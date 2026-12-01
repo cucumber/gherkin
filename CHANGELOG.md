@@ -7,17 +7,19 @@ This project adheres to [Semantic Versioning](http://semver.org).
 This document is formatted according to the principles of [Keep A CHANGELOG](http://keepachangelog.com).
 
 ## [Unreleased]
-### Added 
+
+## [43.1.0] - 2026-12-01
+### Added
 - [Java] Provide imperative API for parsing Gherkin documents ([#768](https://github.com/cucumber/gherkin/pull/768))
+
+### Deprecated
+- [Java] Deprecated `GherkinParser` in favor of `SourceParser`, `GherkinDocumentParser`, and `PickleCompiler` ([#768](https://github.com/cucumber/gherkin/pull/768))
 
 ### Fixed
 - [c] Fixed the size of struct Utf8Bytes to fit all 6 bytes of Utf8 byte sequences allowed by older specs.
 - [c] Fix heap buffer overflow in `create_multi_line_text_from_tokens` when description lines only contain blank characters ([#729](https://github.com/cucumber/gherkin/pull/729), [#728](https://github.com/cucumber/gherkin/pull/728))
 - [c] Require closing '>' when matching scenario outline placeholders ([#761](https://github.com/cucumber/gherkin/pull/761))
 - [PHP] Replace placeholders in examples with first matching column ([#769](https://github.com/cucumber/gherkin/pull/769))
-
-### Deprecated
-- [Java] Deprecated `GherkinParser` in favor of `SourceParser`, `GherkinDocumentParser`, and `PickleCompiler` ([#768](https://github.com/cucumber/gherkin/pull/768))
 
 ## [43.0.0] - 2026-11-13
 ### Changed
@@ -970,7 +972,8 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 ### Changed
 - First release
 
-[Unreleased]: https://github.com/cucumber/gherkin/compare/v43.0.0...HEAD
+[Unreleased]: https://github.com/cucumber/gherkin/compare/v43.1.0...HEAD
+[43.1.0]: https://github.com/cucumber/gherkin/compare/v43.0.0...v43.1.0
 [43.0.0]: https://github.com/cucumber/gherkin/compare/v42.0.1...v43.0.0
 [42.0.1]: https://github.com/cucumber/gherkin/compare/v42.0.0...v42.0.1
 [42.0.0]: https://github.com/cucumber/gherkin/compare/v41.0.0...v42.0.0
