@@ -235,7 +235,7 @@ final class PickleCompiler
         for ($i = 0; $i < $length; $i++) {
             $variable = $variables[$i];
             // Use first column from the table
-            if(!array_key_exists($variable, $replacements)) {
+            if (!array_key_exists($variable, $replacements)) {
                 $replacements[$variable] = $values[$i];
             }
         }
