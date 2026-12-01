@@ -6,6 +6,7 @@ import io.cucumber.messages.MessageToNdjsonWriter;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -20,7 +21,7 @@ public final class Main {
 
     public static void main(String[] argv) throws IOException {
         var args = new ArrayList<>(asList(argv));
-        var paths = new ArrayList<Path>();
+        var paths = new ArrayList<String>();
 
         boolean includeSource = true;
         boolean includeGherkinDocument = true;
@@ -35,7 +36,7 @@ public final class Main {
                 case "--no-ast" -> includeGherkinDocument = false;
                 case "--no-pickles" -> includePickles = false;
                 case "--predictable-ids" -> idGenerator = new IncrementingIdGenerator();
-                default -> paths.add(Path.of(arg));
+                default -> paths.add(arg);
             }
         }
 
@@ -50,7 +51,8 @@ public final class Main {
         try (var writer = new MessageToNdjsonWriter(out, serializer::writeValue)) {
             for (var path : paths) {
                 try {
-                    var source = sourceParser.parse(path);
+                    var bytes = Files.readAllBytes(Path.of(path));
+                    var source = sourceParser.parse(path, bytes);
                     if (includeSource) {
                         printMessage(writer, Envelope.of(source));
                     }
