@@ -8,30 +8,33 @@ class TokenScanner {
   ///
   /// A trailing newline does not produce an extra empty line. An empty
   /// [source] yields only an end-of-file token.
-  TokenScanner(String source) : _linesIterator = _splitLines(source);
+  TokenScanner(String source) : _source = source;
 
-  static Iterator<String> _splitLines(String source) {
-    if (source.isEmpty) {
-      return const <String>[].iterator;
-    }
-    final lines = source.split(_lineSeparator);
-    if (lines.length > 1 && lines.last.isEmpty) {
-      lines.removeLast();
-    }
-    return lines.iterator;
-  }
-
-  static final RegExp _lineSeparator = RegExp(r'\r?\n');
-
-  final Iterator<String> _linesIterator;
+  final String _source;
+  int _offset = 0;
   int _lineNumber = 0;
 
   /// The next token, including the end-of-file token after the last line.
   Token read() {
     final location = messages.Location(line: ++_lineNumber);
-    if (_linesIterator.moveNext()) {
-      return Token(GherkinLine(_linesIterator.current, _lineNumber), location);
+    if (_offset == _source.length) {
+      return Token.eof(location);
     }
-    return Token.eof(location);
+    final start = _offset;
+    final newline = _source.indexOf('\n', start);
+    var end = newline;
+    if (newline == -1) {
+      end = _source.length;
+      _offset = end;
+    } else {
+      _offset = newline + 1;
+      if (end > start && _source.codeUnitAt(end - 1) == 0x0d) {
+        end--;
+      }
+    }
+    return Token(
+      GherkinLine(_source.substring(start, end), _lineNumber),
+      location,
+    );
   }
 }
