@@ -1,8 +1,6 @@
 package io.cucumber.gherkin;
 
-import io.cucumber.gherkin.GherkinParser.IdGenerator;
-
-class IncrementingIdGenerator implements IdGenerator {
+class IncrementingIdGenerator implements IdGenerator, GherkinParser.IdGenerator {
     private int next = 0;
 
     @Override

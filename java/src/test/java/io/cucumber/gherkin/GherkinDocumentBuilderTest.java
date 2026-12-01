@@ -1,17 +1,19 @@
 package io.cucumber.gherkin;
 
-import io.cucumber.gherkin.GherkinParser.IdGenerator;
 import io.cucumber.messages.types.Comment;
 import io.cucumber.messages.types.FeatureChild;
 import io.cucumber.messages.types.GherkinDocument;
 import io.cucumber.messages.types.Location;
+import io.cucumber.messages.types.ParseError;
 import io.cucumber.messages.types.Pickle;
+import io.cucumber.messages.types.SourceReference;
 import io.cucumber.messages.types.TableRow;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -20,11 +22,10 @@ class GherkinDocumentBuilderTest {
 
     @Test
     void is_reusable() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator, "test.feature"));
-        GherkinTokenMatcher matcher = new GherkinTokenMatcher();
+        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
 
-        GherkinDocument d1 = parser.parse("Feature: 1", matcher, "1.feature");
-        GherkinDocument d2 = parser.parse("Feature: 2", matcher, "2.feature");
+        GherkinDocument d1 = parser.parse("Feature: 1");
+        GherkinDocument d2 = parser.parse("Feature: 2");
 
         assertEquals("1", d1.getFeature().get().getName());
         assertEquals("2", d2.getFeature().get().getName());
@@ -32,8 +33,8 @@ class GherkinDocumentBuilderTest {
 
     @Test
     void parses_rules() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator, "test.feature"));
-        String data = """
+        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
+        var doc = parser.parse("hello.feature", """
                 Feature: Some rules
                 
                   Background:
@@ -53,15 +54,14 @@ class GherkinDocumentBuilderTest {
                 
                     Example: Example B
                       Given b
-                """;
-        GherkinDocument doc = parser.parse(data, "test.feature");
+                """);
 
         List<FeatureChild> children = doc.getFeature().get().getChildren();
         assertEquals(3, children.size());
 
-        IdGenerator idGenerator = new IncrementingIdGenerator();
-        PickleCompiler pickleCompiler = new PickleCompiler(idGenerator);
-        List<Pickle> pickles = pickleCompiler.compile(doc, "hello.feature");
+        var idGenerator = new IncrementingIdGenerator();
+        PickleCompiler pickleCompiler = PickleCompiler.builder().idGenerator(idGenerator).build();
+        List<Pickle> pickles = pickleCompiler.compile(doc);
         assertEquals(2, pickles.size());
 
         assertEquals(3, pickles.get(0).getSteps().size());
@@ -72,22 +72,21 @@ class GherkinDocumentBuilderTest {
 
     @Test
     void parses_just_comments() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator, "test.feature"));
-        GherkinDocument doc = parser.parse("# Just a comment", "test.feature");
+        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
+        GherkinDocument doc = parser.parse("# Just a comment");
         List<Comment> children = doc.getComments();
         assertEquals(1, children.size());
     }
 
     @Test
     void sets_empty_table_cells() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator, "test.feature"));
+        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
         GherkinDocument doc = parser.parse("""
-                        Feature:
-                          Scenario:
-                            Given a table
-                              |a||b|
-                        """,
-                "test.feature"
+                Feature:
+                  Scenario:
+                    Given a table
+                      |a||b|
+                """
         );
         List<FeatureChild> children = doc.getFeature().get().getChildren();
         assertEquals(1, children.size());
@@ -100,25 +99,26 @@ class GherkinDocumentBuilderTest {
     @Test
     void table_cells_with_different_size_throws_exception() {
         // Given
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator, "test.feature"));
+        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
 
         // When
         ParserException compositeParserException = assertThrows(ParserException.class, () -> parser.parse("""
-                        Feature:
-                          Scenario:
-                            Given a table
-                              |a|b|
-                              |c|d|e|
-                        """,
-                "test.feature"
+                Feature:
+                  Scenario:
+                    Given a table
+                      |a|b|
+                      |c|d|e|
+                """
         ));
 
         // Then
-        Assertions.assertThat(compositeParserException).hasMessageContaining("inconsistent cell count within the table");
-        Assertions.assertThat(compositeParserException.errors)
+        assertThat(compositeParserException).hasMessageContaining("inconsistent cell count within the table");
+        assertThat(compositeParserException.getParseErrors())
                 .singleElement()
-                .extracting(ParserError::getLocation)
-                        .isEqualTo(new Location(5, 7));
+                .extracting(ParseError::getSource)
+                .extracting(SourceReference::getLocation)
+                .extracting(Optional::get)
+                .isEqualTo(new Location(5, 7));
     }
 
 }

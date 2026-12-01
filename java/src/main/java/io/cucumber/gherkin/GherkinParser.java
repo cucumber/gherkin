@@ -2,10 +2,8 @@ package io.cucumber.gherkin;
 
 import io.cucumber.messages.types.Envelope;
 import io.cucumber.messages.types.GherkinDocument;
-import io.cucumber.messages.types.ParseError;
 import io.cucumber.messages.types.Pickle;
 import io.cucumber.messages.types.Source;
-import io.cucumber.messages.types.SourceReference;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -21,24 +19,17 @@ import static io.cucumber.messages.types.SourceMediaType.TEXT_X_CUCUMBER_GHERKIN
 import static java.util.Objects.requireNonNull;
 
 /**
- * Main entry point for the Gherkin library
+ * Parser for Gherkin documents.
+ *
+ * <p>Unlike the {@link GherkinDocumentParser} the methods of this parser return
+ * a stream of messages rather return than a {@link GherkinDocument} or throwing
+ * a {@link ParserException}. It may for some use cases be easier to use.
+ *
+ * @deprecated use the {@link SourceParser}, {@link GherkinDocumentParser}
+ * and/or {@link PickleCompiler} instead.
  */
+@Deprecated
 public final class GherkinParser {
-
-    /**
-     * Estimate of the average line length in a feature file.
-     */
-    static final int FEATURE_FILE_AVERAGE_LINE_LENGTH = 100;
-
-    /**
-     * Estimate of the average number of lines in a feature file.
-     */
-    static final int FEATURE_FILE_AVERAGE_LINE_COUNT = 2048;
-
-    /**
-     * Estimate of the average feature file size.
-     */
-    static final int FEATURE_FILE_AVERAGE_SIZE = FEATURE_FILE_AVERAGE_LINE_LENGTH * FEATURE_FILE_AVERAGE_LINE_COUNT;
 
     private final boolean includeSource;
     private final boolean includeGherkinDocument;
@@ -52,7 +43,7 @@ public final class GherkinParser {
         this.includeGherkinDocument = includeGherkinDocument;
         this.includePickles = includePickles;
         this.idGenerator = requireNonNull(idGenerator);
-        this.pickleCompiler = new PickleCompiler(idGenerator);
+        this.pickleCompiler = PickleCompiler.builder().idGenerator(idGenerator).build();
     }
 
     public static Builder builder() {
@@ -61,7 +52,6 @@ public final class GherkinParser {
 
     public Stream<Envelope> parse(Path source) throws IOException {
         requireNonNull(source);
-        // .feature.md files are not supported
         return parse(source.toUri().toString(), Files.readAllBytes(source));
     }
 
@@ -75,6 +65,7 @@ public final class GherkinParser {
         requireNonNull(uri);
         requireNonNull(source);
         String withEncodingFromSource = readWithEncodingFromSource(source);
+        // .feature.md files are not supported
         return parse(Envelope.of(new Source(uri, withEncodingFromSource, TEXT_X_CUCUMBER_GHERKIN_PLAIN)));
     }
 
@@ -105,16 +96,15 @@ public final class GherkinParser {
     @SuppressWarnings("ForLoopReplaceableByForEach")
     private List<Envelope> parse(String uri, String data) {
         List<Envelope> messages = new ArrayList<>();
-        GherkinDocumentBuilder documentBuilder = new GherkinDocumentBuilder(idGenerator, uri);
-        Parser<GherkinDocument> parser = new Parser<>(documentBuilder);
+        Parser<GherkinDocument> parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
 
         try {
-            GherkinDocument gherkinDocument = parser.parse(data, uri);
+            GherkinDocument gherkinDocument = parser.parse(uri, data);
             if (includeGherkinDocument) {
                 messages.add(Envelope.of(gherkinDocument));
             }
             if (includePickles) {
-                List<Pickle> compile = pickleCompiler.compile(gherkinDocument, uri);
+                List<Pickle> compile = pickleCompiler.compile(gherkinDocument);
                 // classic 'for' loop is ~2x faster than 'for-each'
                 for (int i = 0, compileSize = compile.size(); i < compileSize; i++) {
                     Pickle pickle = compile.get(i);
@@ -122,23 +112,11 @@ public final class GherkinParser {
                 }
             }
         } catch (ParserException parserException) {
-            parserException.errors.stream()
-                    .map(error -> createParseError(error, uri))
+            parserException.getParseErrors().stream()
+                    .map(Envelope::of)
                     .forEach(messages::add);
         }
         return messages;
-    }
-
-    private Envelope createParseError(ParserError e, String uri) {
-        return Envelope.of(new ParseError(
-                new SourceReference(
-                        uri,
-                        null,
-                        null,
-                        e.getLocation()
-                ),
-                e.getMessage()
-        ));
     }
 
     public static final class Builder {
@@ -184,7 +162,9 @@ public final class GherkinParser {
 
     }
 
-    public interface IdGenerator {
+    public interface IdGenerator extends io.cucumber.gherkin.IdGenerator {
+
+        @Override
         String newId();
     }
 }

@@ -1,6 +1,5 @@
 package io.cucumber.gherkin;
 
-import io.cucumber.gherkin.GherkinParser.IdGenerator;
 import io.cucumber.messages.types.DataTable;
 import io.cucumber.messages.types.DocString;
 import io.cucumber.messages.types.Examples;
@@ -28,28 +27,55 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
+import static io.cucumber.gherkin.Constants.FEATURE_FILE_AVERAGE_PICKLES;
 import static io.cucumber.messages.types.StepKeywordType.CONJUNCTION;
 import static io.cucumber.messages.types.StepKeywordType.UNKNOWN;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
+import static java.util.Objects.requireNonNull;
 
-final class PickleCompiler {
+/**
+ * Compiles {@link GherkinDocument GherkinDocuments} into
+ * {@link Pickle Pickles}.
+ *
+ * <p>Pickles are a compiled set of examples and scenarios with the syntactic
+ * sugar removed. These can be used to execute individual scenarios without
+ * referring to the Gherkin document.
+ */
+public final class PickleCompiler {
 
     private final IdGenerator idGenerator;
 
-    PickleCompiler(IdGenerator idGenerator) {
+    private PickleCompiler(IdGenerator idGenerator) {
         this.idGenerator = idGenerator;
     }
 
-    List<Pickle> compile(GherkinDocument gherkinDocument, String uri) {
-        List<Pickle> pickles = new ArrayList<>(GherkinParser.FEATURE_FILE_AVERAGE_LINE_COUNT);
-        if (!gherkinDocument.getFeature().isPresent()) {
-            return pickles;
-        }
-        Feature feature = gherkinDocument.getFeature().get();
+    public static Builder builder() {
+        return new Builder();
+    }
 
+    /**
+     * Compiles a Gherkin document into a list of pickles.
+     *
+     * <p>When the optional {@code gherkinDocument.uri} is absent.
+     *
+     * @param gherkinDocument the document to compile.
+     * @return a list of pickles.
+     */
+    public List<Pickle> compile(GherkinDocument gherkinDocument) {
+        requireNonNull(gherkinDocument);
+
+        if (!gherkinDocument.getFeature().isPresent()) {
+            return new ArrayList<>(0);
+        }
+
+        List<Pickle> pickles = new ArrayList<>(FEATURE_FILE_AVERAGE_PICKLES);
+        Feature feature = gherkinDocument.getFeature().get();
         String language = feature.getLanguage();
+        var uri = gherkinDocument.getUri()
+                .orElseThrow(() -> new IllegalArgumentException("GherkinDocument.uri must be present"));
 
         compileFeature(pickles, feature, language, uri);
         return pickles;
@@ -288,6 +314,24 @@ final class PickleCompiler {
 
     private PickleTag pickleTag(Tag tag) {
         return new PickleTag(tag.getName(), tag.getId());
+    }
+
+    public static final class Builder {
+        private IdGenerator idGenerator = () -> UUID.randomUUID().toString();
+
+        private Builder() {
+
+        }
+
+        public PickleCompiler.Builder idGenerator(IdGenerator idGenerator) {
+            this.idGenerator = requireNonNull(idGenerator);
+            return this;
+        }
+
+        public PickleCompiler build() {
+            return new PickleCompiler(idGenerator);
+        }
+
     }
 
 }

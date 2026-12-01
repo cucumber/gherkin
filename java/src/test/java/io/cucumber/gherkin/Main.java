@@ -5,50 +5,66 @@ import io.cucumber.messages.types.Envelope;
 import io.cucumber.messages.MessageToNdjsonWriter;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.UUID;
 
 import static java.util.Arrays.asList;
 
 public final class Main {
 
-    private Main(){
+    private Main() {
         // main class
     }
 
     public static void main(String[] argv) throws IOException {
-        List<String> args = new ArrayList<>(asList(argv));
-        List<String> paths = new ArrayList<>();
+        var args = new ArrayList<>(asList(argv));
+        var paths = new ArrayList<Path>();
 
-        GherkinParser.Builder builder = GherkinParser.builder();
+        boolean includeSource = true;
+        boolean includeGherkinDocument = true;
+        boolean includePickles = true;
+        IdGenerator idGenerator = () -> UUID.randomUUID().toString();
 
         while (!args.isEmpty()) {
-            String arg = args.remove(0).trim();
+            var arg = args.remove(0).trim();
 
             switch (arg) {
-                case "--no-source" -> builder.includeSource(false);
-                case "--no-ast" -> builder.includeGherkinDocument(false);
-                case "--no-pickles" -> builder.includePickles(false);
-                case "--predictable-ids" -> builder.idGenerator(new IncrementingIdGenerator());
-                default -> paths.add(arg);
+                case "--no-source" -> includeSource = false;
+                case "--no-ast" -> includeGherkinDocument = false;
+                case "--no-pickles" -> includePickles = false;
+                case "--predictable-ids" -> idGenerator = new IncrementingIdGenerator();
+                default -> paths.add(Path.of(arg));
             }
         }
 
-        GherkinParser parser = builder.build();
+        var sourceParser = SourceParser.builder().build();
+        var gherkinDocumentParser = GherkinDocumentParser.builder().idGenerator(idGenerator).build();
+        var pickleCompiler = PickleCompiler.builder().idGenerator(idGenerator).build();
         var serializer = Json.instance()
                 .map(json -> json.serializer(Envelope.class))
                 .orElseThrow();
-        OutputStream out = new NonClosableOutputStream(System.out);
-        try (MessageToNdjsonWriter writer = new MessageToNdjsonWriter(out, serializer::writeValue)) {
-            for (String path : paths) {
-                try (InputStream fis  = Files.newInputStream(Paths.get(path))) {
-                    // Don't use parser.parse(Path). The test suite uses relative paths.
-                    parser.parse(path, fis)
-                            .forEach(envelope -> printMessage(writer, envelope));
+
+        var out = new NonClosableOutputStream(System.out);
+        try (var writer = new MessageToNdjsonWriter(out, serializer::writeValue)) {
+            for (var path : paths) {
+                try {
+                    var source = sourceParser.parse(path);
+                    if (includeSource) {
+                        printMessage(writer, Envelope.of(source));
+                    }
+                    var document = gherkinDocumentParser.parse(source);
+                    if (includeGherkinDocument) {
+                        printMessage(writer, Envelope.of(document));
+                    }
+                    if (includePickles) {
+                        pickleCompiler.compile(document)
+                                .forEach(pickle -> printMessage(writer, Envelope.of(pickle)));
+                    }
+                } catch (ParserException exception) {
+                    exception.getParseErrors()
+                            .forEach(parseError -> printMessage(writer, Envelope.of(parseError)));
                 }
             }
         }

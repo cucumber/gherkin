@@ -1,6 +1,5 @@
 package io.cucumber.gherkin;
 
-import io.cucumber.gherkin.GherkinParser.IdGenerator;
 import io.cucumber.messages.types.Background;
 import io.cucumber.messages.types.Comment;
 import io.cucumber.messages.types.DataTable;
@@ -16,6 +15,7 @@ import io.cucumber.messages.types.Step;
 import io.cucumber.messages.types.TableCell;
 import io.cucumber.messages.types.TableRow;
 import io.cucumber.messages.types.Tag;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -23,7 +23,7 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 
-import static io.cucumber.gherkin.GherkinParser.FEATURE_FILE_AVERAGE_LINE_LENGTH;
+import static io.cucumber.gherkin.Constants.FEATURE_FILE_AVERAGE_LINE_LENGTH;
 import static io.cucumber.gherkin.Locations.atColumn;
 import static io.cucumber.gherkin.Parser.Builder;
 import static io.cucumber.gherkin.Parser.RuleType;
@@ -31,22 +31,23 @@ import static io.cucumber.gherkin.Parser.TokenType;
 import static java.util.Objects.requireNonNull;
 
 final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
+
     private final List<Comment> comments = new ArrayList<>();
     private final IdGenerator idGenerator;
-    private String uri;
+    private @Nullable String uri;
 
     private Deque<AstNode> stack;
 
-    GherkinDocumentBuilder(IdGenerator idGenerator, String uri) {
+    GherkinDocumentBuilder(IdGenerator idGenerator) {
         this.idGenerator = idGenerator;
-        reset(uri);
+        reset(null);
     }
 
     @Override
-    public void reset(String uri) {
+    public void reset(@Nullable String uri) {
         this.uri = uri;
-        stack = new ArrayDeque<>();
-        stack.push(new AstNode(RuleType.None));
+        this.stack = new ArrayDeque<>();
+        this.stack.push(new AstNode(RuleType.None));
     }
 
     private AstNode requiredCurrentNode() {
@@ -272,7 +273,7 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
         for (int i = 0, rowsSize = rows.size(); i < rowsSize; i++) {
             TableRow row = rows.get(i);
             if (row.getCells().size() != firstRowCellsSize) {
-                var error = new ParserError.InConsistentCellCount(row.getLocation());
+                var error = ParseErrors.createInConsistentCellCount(uri, row.getLocation());
                 throw new ParserException(error);
             }
         }
@@ -290,8 +291,8 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
         for (int i = 0; i < itemSize; i++) {
             LineSpan cellItem = matchedItems.get(i);
             TableCell tableCell = new TableCell(
-                    atColumn(token.location, cellItem.column),
-                    cellItem.text
+                    atColumn(token.location, cellItem.column()),
+                    cellItem.text()
             );
             cells.add(tableCell);
         }
@@ -319,7 +320,7 @@ final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
             List<LineSpan> matchedItems = token.matchedItems;
             if (matchedItems != null) {
                 for (LineSpan tagItem : matchedItems) {
-                    tags.add(new Tag(atColumn(token.location, tagItem.column), tagItem.text, idGenerator.newId()));
+                    tags.add(new Tag(atColumn(token.location, tagItem.column()), tagItem.text(), idGenerator.newId()));
                 }
             }
         }

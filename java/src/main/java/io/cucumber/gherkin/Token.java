@@ -9,6 +9,7 @@ import java.util.List;
 import static java.util.Objects.requireNonNull;
 
 final class Token {
+    final @Nullable String uri;
     final @Nullable Line line;
     final boolean eof;
     Parser.@Nullable TokenType matchedType;
@@ -20,21 +21,22 @@ final class Token {
     @Nullable StepKeywordType keywordType;
     Location location;
 
-    private Token(@Nullable Line line, Location location) {
+    private Token(@Nullable Line line, @Nullable String uri, Location location) {
+        this.uri = uri;
         this.line = line;
         this.location = location;
         this.eof = line == null;
     }
 
-    static Token createEOF(Location location) {
+    static Token createEOF(@Nullable String uri, Location location) {
         requireNonNull(location);
-        return new Token(null, location);
+        return new Token(null, uri, location);
     }
 
-    static Token createGherkinLine(String text, Location location) {
+    static Token createGherkinLine(String text, @Nullable String uri, Location location) {
         requireNonNull(text);
         requireNonNull(location);
-        return new Token(new Line(text), location);
+        return new Token(new Line(text), uri, location);
     }
 
     boolean isEOF() {

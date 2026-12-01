@@ -4,9 +4,9 @@ import org.jspecify.annotations.Nullable;
 
 import static java.util.stream.Collectors.joining;
 
-class TokenFormatter {
+final class TokenFormatter {
 
-    String formatToken(Token token) {
+    static String format(Token token) {
         if (token.isEOF())
             return "EOF";
 
@@ -19,12 +19,16 @@ class TokenFormatter {
                                                                   toString(token.matchedKeyword)),
                 toString(token.matchedText),
                 toString(token.matchedItems == null ? "" : token.matchedItems.stream()
-                        .map(o ->  o.column + ":" + o.text)
+                        .map(o ->  o.column() + ":" + o.text())
                         .collect(joining(",")))
         );
     }
 
-    private String toString(@Nullable Object o) {
+    private static String toString(@Nullable Object o) {
         return o == null ? "" : o.toString();
+    }
+
+    private TokenFormatter(){
+        /* no-op */
     }
 }

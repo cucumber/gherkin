@@ -1,27 +1,44 @@
 package io.cucumber.gherkin;
 
-import java.util.Collections;
+import io.cucumber.messages.types.ParseError;
+
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
-final class ParserException extends Exception {
-    final List<ParserError> errors;
+/**
+ * Thrown when a Gherkin document could not be parsed.
+ *
+ * <p>Details can be found by using {@link #getParseErrors()}.
+ */
+public final class ParserException extends Exception {
+    private final List<ParseError> parseErrors;
 
-    ParserException(ParserError error) {
-        this(Collections.singletonList(error));
+    ParserException(ParseError parseError) {
+        this(List.of(parseError));
     }
 
-    ParserException(List<ParserError> errors) {
-        super(getMessage(errors));
-        this.errors = List.copyOf(errors);
+    ParserException(Set<ParseError> parseErrors) {
+        super(getMessage(parseErrors));
+        this.parseErrors = List.copyOf(parseErrors);
     }
 
-    private static String getMessage(List<ParserError> errors) {
+    ParserException(List<ParseError> parseErrors) {
+        super(getMessage(parseErrors));
+        this.parseErrors = List.copyOf(parseErrors);
+    }
+
+    public List<ParseError> getParseErrors() {
+        return parseErrors;
+    }
+
+    private static String getMessage(Collection<ParseError> errors) {
         if (errors.size() == 1) {
-            return errors.get(0).getMessage();
+            return errors.iterator().next().getMessage();
         }
         return "Parser errors:\n" + errors.stream()
-                .map(ParserError::getMessage)
+                .map(ParseErrorFormatter::format)
                 .collect(Collectors.joining("\n"));
     }
 }
