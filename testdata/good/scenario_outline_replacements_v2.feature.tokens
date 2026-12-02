@@ -1,0 +1,16 @@
+(1:1)FeatureLine:()Feature/Example/
+(2:1)Empty://
+(3:3)ScenarioLine:()Scenario Outline/the variables are replaced by going through from left to right through the examples table/
+(4:5)StepLine:(Context)Given /<b<a>> and <a>/
+(5:1)Empty://
+(6:5)ExamplesLine:()Examples//
+(7:7)TableRow://9:a,18:b<a>
+(8:7)TableRow://9:pickle,18:gherkin
+(9:1)Empty://
+(10:3)ScenarioLine:()Scenario Outline/variables are replaced once/
+(11:5)StepLine:(Context)Given /<a> and <b>/
+(12:1)Empty://
+(13:5)ExamplesLine:()Examples//
+(14:7)TableRow://9:a,15:b
+(15:7)TableRow://9:<b>,15:pickle
+EOF
