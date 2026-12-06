@@ -5,7 +5,7 @@ requires "Class::XSAccessor";
 requires "Cucumber::Messages", ">= 34.0.0, < 36.0.0";
 requires "Data::UUID";
 requires "Getopt::Long", "2.58";
-requires "List::Util", "1.70";
+requires "List::Util", "1.71";
 
 on 'test' => sub {
     requires "Path::Class";
