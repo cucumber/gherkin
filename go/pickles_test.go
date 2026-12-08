@@ -30,7 +30,7 @@ func ExamplePickles() {
 	pickles := Pickles(*gherkinDocument, "test.feature", (&messages.Incrementing{}).NewId)
 
 	marshal, err := json.Marshal(pickles)
-	fmt.Fprintf(os.Stdout, string(marshal))
+	fmt.Fprint(os.Stdout, string(marshal))
 
 	// Output:
 	//
