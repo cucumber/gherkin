@@ -1,0 +1,11 @@
+(1:1)FeatureLine:()Feature/Extra spaces are trimmed/
+(2:1)Empty://
+(3:1)Other:/    Any extra spaces in feature, scenario and step titles are trimmed./
+(4:1)Other://
+(5:5)ScenarioLine:()Scenario Outline/Scenario title with spaces/
+(6:7)StepLine:(Context)Given /a step with spaces/
+(7:1)Empty://
+(8:7)ExamplesLine:()Examples/With spaces too/
+(9:9)TableRow://11:a
+(10:9)TableRow://11:b
+EOF
