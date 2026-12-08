@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](http://semver.org).
 This document is formatted according to the principles of [Keep A CHANGELOG](http://keepachangelog.com).
 
 ## [Unreleased]
+### Fixed
+- [Elixir] Trim trailing spaces from titles ([#779](https://github.com/cucumber/gherkin/pull/779))
 
 ## [43.1.0] - 2026-12-01
 ### Added

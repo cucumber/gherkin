@@ -106,7 +106,7 @@ defmodule CucumberGherkin.TokenMatcher do
       matched_type: type,
       line: l,
       indent: String.length(indent) + 1,
-      matched_text: matched_text,
+      matched_text: String.trim(matched_text),
       matched_keyword: keyword
     ]
 
