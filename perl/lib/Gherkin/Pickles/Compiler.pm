@@ -186,7 +186,7 @@ sub _interpolate {
     for my $variable_cell ( @{ $variable_cells || [] } ) {
         my $from = '<' . $variable_cell->value . '>';
         my $to   = $value_cells->[ $n++ ]->value;
-        $name =~ s/$from/$to/g if $name;
+        $name =~ s/\Q$from\E/$to/g if $name;
     }
     return $name;
 }

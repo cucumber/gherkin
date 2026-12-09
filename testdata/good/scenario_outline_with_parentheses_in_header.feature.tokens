@@ -1,0 +1,10 @@
+(1:1)FeatureLine:()Feature/Scenario Outline with parentheses in an Examples header/
+(2:1)Empty://
+(3:3)ScenarioLine:()Scenario Outline/Upload <size (MB)> MB/
+(4:5)StepLine:(Context)Given /I upload <size (MB)> megabytes/
+(5:5)StepLine:(Outcome)Then /<size MB> is left unchanged/
+(6:1)Empty://
+(7:5)ExamplesLine:()Examples//
+(8:7)TableRow://9:size (MB)
+(9:7)TableRow://9:5
+EOF

@@ -9,6 +9,7 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 ## [Unreleased]
 ### Fixed
 - [Elixir] Trim trailing spaces from titles ([#779](https://github.com/cucumber/gherkin/pull/779))
+- [Python, Perl] Match Examples header names literally in Scenario Outline placeholders ([#775](https://github.com/cucumber/gherkin/issues/775))
 
 ## [43.1.0] - 2026-12-01
 ### Added
