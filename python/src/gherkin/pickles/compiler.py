@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 from collections.abc import Iterable, Sequence
 from typing import Any, NotRequired, TypedDict, cast, overload
 
@@ -359,9 +358,7 @@ class Compiler:
 
         for n, variable_cell in enumerate(variable_cells):
             value_cell = value_cells[n]
-            # For the case of trailing backslash, re-escaping backslashes are needed
-            reescaped_value = re.sub(r"\\", r"\\\\", value_cell["value"])
-            name = re.sub(f"<{variable_cell['value']}>", reescaped_value, name)
+            name = name.replace(f"<{variable_cell['value']}>", value_cell["value"])
         return name
 
     def _pickle_step(self, step: Step, keyword_type: str) -> PickleStep:
