@@ -184,7 +184,7 @@ final class PickleCompiler
      */
     private function pickleStep(Step $step, array $variableCells = [], ?TableRow $valuesRow = null): PickleStep
     {
-        $valueCells = $valuesRow?->cells ?? [];
+        $valueCells = $valuesRow->cells ?? [];
         $stepText = $this->interpolate($step->text, $variableCells, $valueCells);
 
         $astNodeIds = $valuesRow ? [$step->id, $valuesRow->id] : [$step->id];

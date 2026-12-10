@@ -17,9 +17,9 @@ final class TokenFormatter
             "(%s:%s)%s:%s/%s/%s",
             $token->getLocation()->line,
             $token->getLocation()->column,
-            $token->match?->tokenType->name ??  '',
+            $token->match->tokenType->name ??  '',
             $keyword !== null && $keyword !== '' ? $this->formatKeyword($token) : '',
-            $token->match?->text ?? '',
+            $token->match->text ?? '',
             $token->match === null ? ''
                 : join(',', array_map(fn ($linespan) => $linespan->column . ':' . $linespan->text, $token->match->items)),
         );
@@ -29,8 +29,8 @@ final class TokenFormatter
     {
         return sprintf(
             "(%s)%s",
-            $token->match?->keywordType->value ?? '',
-            $token->match?->keyword ?? '',
+            $token->match->keywordType->value ?? '',
+            $token->match->keyword ?? '',
         );
     }
 }
