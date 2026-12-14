@@ -1,6 +1,6 @@
 {
   "name": "@cucumber/gherkin",
-  "version": "43.1.0",
+  "version": "43.1.1",
   "description": "Gherkin parser",
   "type": "module",
   "main": "dist/index.js",

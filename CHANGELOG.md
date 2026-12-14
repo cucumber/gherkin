@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](http://semver.org).
 This document is formatted according to the principles of [Keep A CHANGELOG](http://keepachangelog.com).
 
 ## [Unreleased]
+
+## [43.1.1] - 2026-12-14
 ### Fixed
 - [Elixir] Trim trailing spaces from titles ([#779](https://github.com/cucumber/gherkin/pull/779))
 - [Python, Perl] Match Examples header names literally in Scenario Outline placeholders ([#775](https://github.com/cucumber/gherkin/issues/775))
@@ -979,7 +981,8 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 ### Changed
 - First release
 
-[Unreleased]: https://github.com/cucumber/gherkin/compare/v43.1.0...HEAD
+[Unreleased]: https://github.com/cucumber/gherkin/compare/v43.1.1...HEAD
+[43.1.1]: https://github.com/cucumber/gherkin/compare/v43.1.0...v43.1.1
 [43.1.0]: https://github.com/cucumber/gherkin/compare/v43.0.0...v43.1.0
 [43.0.0]: https://github.com/cucumber/gherkin/compare/v42.0.1...v43.0.0
 [42.0.1]: https://github.com/cucumber/gherkin/compare/v42.0.0...v42.0.1
