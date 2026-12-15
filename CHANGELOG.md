@@ -9,7 +9,6 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 ## [Unreleased]
 ### Changed
 - [.NET] Test, benchmark and code generation tooling now use .NET 10, as .NET 8 and .NET 9 are out of support. Tests no longer run on .NET Framework 4.7.2. ([#785](https://github.com/cucumber/gherkin/pull/785))
-- Code generation now uses Berp 1.7.0. ([#785](https://github.com/cucumber/gherkin/pull/785))
 
 ## [43.1.1] - 2026-12-14
 ### Fixed
