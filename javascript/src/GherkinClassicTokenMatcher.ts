@@ -281,10 +281,10 @@ export default class GherkinClassicTokenMatcher implements ITokenMatcher<TokenTy
 
   private unescapeDocString(text: string) {
     if (this.activeDocStringSeparator === '"""') {
-      return text.replace('\\"\\"\\"', '"""')
+      return text.replaceAll('\\"\\"\\"', '"""')
     }
     if (this.activeDocStringSeparator === '```') {
-      return text.replace('\\`\\`\\`', '```')
+      return text.replaceAll('\\`\\`\\`', '```')
     }
     return text
   }
