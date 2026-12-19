@@ -23,10 +23,6 @@ final class TokenScanner {
         this.reader = source.lines().iterator();
     }
 
-    String uri() {
-        return uri;
-    }
-
     Token read() {
         if (reader.hasNext()) {
             String rawText = reader.next();

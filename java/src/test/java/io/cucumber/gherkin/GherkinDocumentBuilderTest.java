@@ -19,22 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class GherkinDocumentBuilderTest {
     private final IdGenerator idGenerator = new IncrementingIdGenerator();
-
-    @Test
-    void is_reusable() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-
-        GherkinDocument d1 = parser.parse("1.feature", "Feature: 1");
-        GherkinDocument d2 = parser.parse("2.feature", "Feature: 2");
-
-        assertEquals("1", d1.getFeature().get().getName());
-        assertEquals("2", d2.getFeature().get().getName());
-    }
+    private final Parser<GherkinDocument> parser = new Parser<>();
 
     @Test
     void parses_rules() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-        var doc = parser.parse("hello.feature", """
+        var doc = parse("hello.feature", """
                 Feature: Some rules
                 
                   Background:
@@ -72,16 +61,14 @@ class GherkinDocumentBuilderTest {
 
     @Test
     void parses_just_comments() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-        GherkinDocument doc = parser.parse("test.feature", "# Just a comment");
+        GherkinDocument doc = parse("test.feature", "# Just a comment");
         List<Comment> children = doc.getComments();
         assertEquals(1, children.size());
     }
 
     @Test
     void sets_empty_table_cells() throws Exception {
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-        GherkinDocument doc = parser.parse("test.feature", """
+        GherkinDocument doc = parse("test.feature", """
                 Feature:
                   Scenario:
                     Given a table
@@ -98,11 +85,8 @@ class GherkinDocumentBuilderTest {
 
     @Test
     void table_cells_with_different_size_throws_exception() {
-        // Given
-        var parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
-
         // When
-        ParserException compositeParserException = assertThrows(ParserException.class, () -> parser.parse("test.feature", """
+        ParserException compositeParserException = assertThrows(ParserException.class, () -> parse("test.feature", """
                 Feature:
                   Scenario:
                     Given a table
@@ -119,6 +103,14 @@ class GherkinDocumentBuilderTest {
                 .extracting(SourceReference::getLocation)
                 .extracting(Optional::get)
                 .isEqualTo(new Location(5, 7));
+    }
+
+    private GherkinDocument parse(String uri, String source) throws ParserException {
+        return parser.parse(
+                new TokenScanner(uri, source),
+                new GherkinTokenMatcher(),
+                new GherkinDocumentBuilder(idGenerator, uri)
+        );
     }
 
 }
