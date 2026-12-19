@@ -3,7 +3,7 @@
 #
 # See CONTRIBUTING.md
 #
-FROM mcr.microsoft.com/dotnet/sdk:9.0
+FROM mcr.microsoft.com/dotnet/sdk:10.0
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="$PATH:/root/.dotnet/tools"
@@ -20,7 +20,7 @@ WORKDIR /app
 RUN dotnet --list-sdks
 
 # Install Berp (dotnet tool installs are user-global; not system global)
-RUN dotnet tool install --global Berp --version 1.6.0
+RUN dotnet tool install --global Berp --version 1.7.0
 
 WORKDIR /app
 

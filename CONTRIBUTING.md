@@ -43,8 +43,8 @@ docker run --rm --interactive --tty --volumes-from "$(hostname)" --workdir "$(pw
 
 *Or* install on your system
 
-* .NET 9.0 (to run `berp` to generate parsers)
-* `berp` (install with `dotnet tool update Berp --version 1.6.0 --tool-path /usr/bin` )
+* .NET 10.0 (to run `berp` to generate parsers)
+* `berp` (install with `dotnet tool update Berp --version 1.7.0 --tool-path /usr/bin` )
 * `make`
 * `diff`
 
