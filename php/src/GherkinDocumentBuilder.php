@@ -55,7 +55,7 @@ final class GherkinDocumentBuilder implements Builder
 
         $ruleType = RuleType::cast($token->match->tokenType);
 
-        if ($token->match->tokenType == TokenType::Comment) {
+        if ($token->match->tokenType === TokenType::Comment) {
             $this->comments[] = new Comment($this->getLocation($token->match, 0), $token->match->text);
         } else {
             $this->currentNode()->add($ruleType, $token->match);
