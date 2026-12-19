@@ -46,7 +46,7 @@ final class GherkinDialectProvider
     }
 
     /**
-     * @return non-empty-list<non-empty-string>
+     * @return non-empty-array<non-empty-string>
      */
     public function getLanguages(): array
     {
