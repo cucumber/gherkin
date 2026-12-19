@@ -76,30 +76,27 @@ func (p *parser) StopAtFirstError(b bool) {
 
 func NewScanner(r io.Reader) Scanner {
 	return &scanner{
-		s:    bufio.NewScanner(r),
+		r:    bufio.NewReader(r),
 		line: 0,
 	}
 }
 
 type scanner struct {
-	s    *bufio.Scanner
+	r    *bufio.Reader
 	line int
 }
 
 func (t *scanner) Scan() (line *Line, atEof bool, err error) {
-	scanning := t.s.Scan()
-	if !scanning {
-		err = t.s.Err()
-		if err == nil {
-			atEof = true
-		}
+	str, err := t.r.ReadString('\n')
+	if err != nil && err != io.EOF {
+		return nil, false, err
 	}
-	if err == nil {
-		t.line += 1
-		str := t.s.Text()
-		line = &Line{str, t.line, strings.TrimLeft(str, " \t"), atEof}
-	}
-	return
+	atEof = err == io.EOF && len(str) == 0
+	// Match bufio.ScanLines: remove the newline and an optional carriage return.
+	str = strings.TrimSuffix(str, "\n")
+	str = strings.TrimSuffix(str, "\r")
+	t.line++
+	return &Line{str, t.line, strings.TrimLeft(str, " \t"), atEof}, atEof, nil
 }
 
 type Line struct {

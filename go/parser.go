@@ -250,10 +250,7 @@ func (p *parser) Parse(s Scanner, m Matcher) (err error) {
 	for {
 		gl, eof, err := ctxt.scan()
 		if err != nil {
-			ctxt.addError(err)
-			if p.stopAtFirstError {
-				break
-			}
+			return err
 		}
 		state, err = ctxt.match(state, gl)
 		if err != nil {
@@ -4885,6 +4882,9 @@ func (ctxt *parseContext) lookahead0(initialLine *Line) bool {
 	for {
 		line, atEof, err := ctxt.scan()
 		queue = append(queue, &scanResult{line, atEof, err})
+		if err != nil {
+			break
+		}
 
 		if false || ctxt.isMatchScenarioLine(line) {
 			match = true
@@ -4910,6 +4910,9 @@ func (ctxt *parseContext) lookahead1(initialLine *Line) bool {
 	for {
 		line, atEof, err := ctxt.scan()
 		queue = append(queue, &scanResult{line, atEof, err})
+		if err != nil {
+			break
+		}
 
 		if false || ctxt.isMatchExamplesLine(line) {
 			match = true

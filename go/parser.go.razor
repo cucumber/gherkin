@@ -137,10 +137,7 @@ func (p *parser) Parse(s Scanner, m Matcher) (err error) {
 	for {
 		gl, eof, err := ctxt.scan()
 		if err != nil {
-			ctxt.addError(err)
-			if p.stopAtFirstError {
-				break
-			}
+			return err
 		}
 		state, err = ctxt.match(state, gl)
 		if err != nil {
@@ -292,6 +289,9 @@ func (ctxt *parseContext) lookahead@(lookAheadHint.Id)(initialLine *Line) bool {
 	for {
 		line, atEof, err := ctxt.scan()
 		queue = append(queue, &scanResult{line, atEof, err})
+		if err != nil {
+			break
+		}
 
 		if @{<text>false</text>}@foreach(var tokenType in lookAheadHint.ExpectedTokens) { <text> || @IsMatchToken(tokenType)</text>} {
 			match = true

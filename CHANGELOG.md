@@ -8,6 +8,9 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 
 ## [Unreleased]
 
+### Fixed
+- [Go] Parse lines longer than 64 KiB and return reader errors without panicking ([#788](https://github.com/cucumber/gherkin/issues/788))
+
 ## [43.1.2] - 2026-12-19
 ### Fixed
 - [Java] Reset comment between documents ([#792](https://github.com/cucumber/gherkin/pull/792))
