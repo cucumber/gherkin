@@ -9,7 +9,7 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 ## [Unreleased]
 
 ### Fixed
-- [Go] Parse lines longer than 64 KiB and return reader errors without panicking ([#788](https://github.com/cucumber/gherkin/issues/788))
+- [Go] Parse lines longer than 64 KiB and return reader errors without panicking ([#793](https://github.com/cucumber/gherkin/pull/793))
 
 ## [43.1.2] - 2026-12-19
 ### Fixed
