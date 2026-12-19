@@ -59,7 +59,7 @@ trait ParserTrait
     {
         $newErrorMessage = $error->getMessage();
         foreach ($context->errors as $e) {
-            if ($e->getMessage() == $newErrorMessage) {
+            if ($e->getMessage() === $newErrorMessage) {
                 return;
             }
         }

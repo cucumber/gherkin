@@ -12,7 +12,7 @@ trait TokenRuleTypesCastTrait
     {
         $tokenName = $tokenType->name;
 
-        if ($tokenName != TokenType::None->name) {
+        if ($tokenName !== TokenType::None->name) {
             $tokenName = '_' . $tokenName;
         }
 
