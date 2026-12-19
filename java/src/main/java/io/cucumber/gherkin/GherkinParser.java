@@ -96,10 +96,14 @@ public final class GherkinParser {
     @SuppressWarnings("ForLoopReplaceableByForEach")
     private List<Envelope> parse(String uri, String data) {
         List<Envelope> messages = new ArrayList<>();
-        Parser<GherkinDocument> parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
+        Parser<GherkinDocument> parser = new Parser<>();
 
         try {
-            GherkinDocument gherkinDocument = parser.parse(uri, data);
+            var gherkinDocument = parser.parse(
+                    new TokenScanner(uri, data),
+                    new GherkinTokenMatcher(),
+                    new GherkinDocumentBuilder(idGenerator, uri)
+            );
             if (includeGherkinDocument) {
                 messages.add(Envelope.of(gherkinDocument));
             }

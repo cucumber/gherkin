@@ -32,22 +32,17 @@ import static java.util.Objects.requireNonNull;
 
 final class GherkinDocumentBuilder implements Builder<GherkinDocument> {
 
-    private final List<Comment> comments = new ArrayList<>();
     private final IdGenerator idGenerator;
-    private @Nullable String uri;
+    private final @Nullable String uri;
+    private final List<Comment> comments;
+    private final Deque<AstNode> stack;
 
-    private Deque<AstNode> stack;
-
-    GherkinDocumentBuilder(IdGenerator idGenerator) {
+    GherkinDocumentBuilder(IdGenerator idGenerator, @Nullable String uri) {
         this.idGenerator = idGenerator;
-        reset(null);
-    }
-
-    @Override
-    public void reset(@Nullable String uri) {
         this.uri = uri;
         this.stack = new ArrayDeque<>();
         this.stack.push(new AstNode(RuleType.None));
+        this.comments = new ArrayList<>();
     }
 
     private AstNode requiredCurrentNode() {

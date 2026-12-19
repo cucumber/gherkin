@@ -1,8 +1,6 @@
 package io.cucumber.gherkin;
 
-import org.junit.jupiter.params.shadow.de.siegmar.fastcsv.util.Nullable;
-
-import java.util.ArrayList;
+ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -25,11 +23,6 @@ class TokenFormatterBuilder implements Parser.Builder<String> {
     @Override
     public String getResult() {
         return tokens.stream().collect(Collectors.joining("\n", "","\n"));
-    }
-
-    @Override
-    public void reset(@Nullable String uri) {
-        tokens.clear();
     }
 
 }

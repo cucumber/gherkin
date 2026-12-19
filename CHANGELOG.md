@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](http://semver.org).
 This document is formatted according to the principles of [Keep A CHANGELOG](http://keepachangelog.com).
 
 ## [Unreleased]
+### Fixed
+- [Java] Reset comment between documents ([#792](https://github.com/cucumber/gherkin/pull/792))
 
 ## [43.1.1] - 2026-12-14
 ### Fixed

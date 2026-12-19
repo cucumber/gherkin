@@ -18,13 +18,16 @@ public final class GenerateTokens {
     }
 
     public static void main(String[] args) throws Exception {
-        TokenFormatterBuilder builder = new TokenFormatterBuilder();
-        Parser<String> parser = new Parser<>(builder);
-        OutputStream out = new NonClosableOutputStream(System.out);
-        try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(out, UTF_8))) {
-            for (String fileName : args) {
-                String bytes = readString(Paths.get(fileName), UTF_8);
-                String result = parser.parse(fileName, bytes);
+        var parser = new Parser<String>();
+        var out = new NonClosableOutputStream(System.out);
+        try (var writer = new PrintWriter(new OutputStreamWriter(out, UTF_8))) {
+            for (var fileName : args) {
+                var bytes = readString(Paths.get(fileName), UTF_8);
+                var result = parser.parse(
+                        new TokenScanner(fileName, bytes),
+                        new GherkinTokenMatcher(),
+                        new TokenFormatterBuilder()
+                );
                 writer.print(result);
             }
         }

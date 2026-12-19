@@ -43,28 +43,11 @@ import io.cucumber.messages.types.ParseError;
  */
 final class @Model.ParserClassName<T> {
 
-    private final Builder<T> builder;
-
-    Parser(Builder<T> builder) {
-        this.builder = builder;
-    }
-
-    T parse(String uri, String source) throws ParserException {
-        return parse(new TokenScanner(uri, source));
-    }
-
-    private T parse(TokenScanner tokenScanner) throws ParserException {
-        return parse(tokenScanner, new GherkinTokenMatcher());
-    }
-
-    private T parse(TokenScanner tokenScanner, TokenMatcher tokenMatcher) throws ParserException {
-        builder.reset(tokenScanner.uri());
-
-        ParserContext context = new ParserContext(
+    T parse(TokenScanner tokenScanner, TokenMatcher tokenMatcher, Builder<T> builder) throws ParserException {
+        ParserContext<T> context = new ParserContext(
                 tokenScanner,
                 tokenMatcher,
-                new ArrayDeque<>(),
-                new LinkedHashSet<>()
+                builder
         );
 
         startRule(context, RuleType.@Model.RuleSet.StartRule.Name);
@@ -84,29 +67,29 @@ final class @Model.ParserClassName<T> {
         return builder.getResult();
     }
 
-    private void addError(ParserContext context, ParseError error) throws ParserException {
+    private void addError(ParserContext<T> context, ParseError error) throws ParserException {
         context.errors.add(error);
         if (context.errors.size() > 10) {
             throw new ParserException(context.errors);
         }
     }
 
-    private void addErrors(ParserContext context, List<ParseError> errors) throws ParserException {
+    private void addErrors(ParserContext<T> context, List<ParseError> errors) throws ParserException {
         context.errors.addAll(errors);
         if (context.errors.size() > 10) {
             throw new ParserException(context.errors);
         }
     }
 
-    private <V> void handleAstError(ParserContext context, V value, Builder<T> b, final ThrowingBiConsumer<Builder<T>, V> action) throws ParserException {
+    private <V> void handleAstError(ParserContext<T> context, V value, final ThrowingBiConsumer<Builder<T>, V> action) throws ParserException {
         try {
-            action.accept(b, value);
+            action.accept(context.builder, value);
         } catch (ParserException parserException) {
             addErrors(context, parserException.getParseErrors());
         }
     }
 
-    private boolean handleExternalError(ParserContext context, Token token,
+    private boolean handleExternalError(ParserContext<T> context, Token token,
                                         ThrowingBiPredicate<TokenMatcher, Token> action) throws ParserException {
         try {
             return action.test(context.tokenMatcher, token);
@@ -117,24 +100,24 @@ final class @Model.ParserClassName<T> {
         return false;
     }
 
-    private void build(final ParserContext context, final Token token) throws ParserException {
-        handleAstError(context, token, builder, Builder::build);
+    private void build(final ParserContext<T> context, final Token token) throws ParserException {
+        handleAstError(context, token, Builder::build);
     }
 
-    private void startRule(final ParserContext context, final RuleType ruleType) throws ParserException {
-        handleAstError(context, ruleType, builder, Builder::startRule);
+    private void startRule(final ParserContext<T> context, final RuleType ruleType) throws ParserException {
+        handleAstError(context, ruleType, Builder::startRule);
     }
 
-    private void endRule(final ParserContext context, final RuleType ruleType) throws ParserException {
-        handleAstError(context, ruleType, builder, Builder::endRule);
+    private void endRule(final ParserContext<T> context, final RuleType ruleType) throws ParserException {
+        handleAstError(context, ruleType, Builder::endRule);
     }
 
-    private Token readToken(ParserContext context) {
+    private Token readToken(ParserContext<T> context) {
         return context.tokenQueue.isEmpty() ? context.tokenScanner.read() : context.tokenQueue.remove();
     }
 @foreach(var rule in Model.RuleSet.TokenRules)
 {<text>
-    private boolean match_@(rule.Name.Replace("#", ""))(final ParserContext context, final Token token) throws ParserException {
+    private boolean match_@(rule.Name.Replace("#", ""))(final ParserContext<T> context, final Token token) throws ParserException {
         @if (rule.Name != "#EOF")
         {
         @:if (token.isEOF()) return false;
@@ -144,7 +127,7 @@ final class @Model.ParserClassName<T> {
 </text>
 }
 
-    private int matchToken(int state, Token token, ParserContext context) throws ParserException {
+    private int matchToken(int state, Token token, ParserContext<T> context) throws ParserException {
         int newState = switch (state) {
         @foreach(var state in Model.States.Values.Where(s => !s.IsEndState))
         {
@@ -160,7 +143,7 @@ final class @Model.ParserClassName<T> {
 {
 <text>
     // @Raw(state.Comment)
-    private int matchTokenAt_@(state.Id)(Token token, ParserContext context) throws ParserException {
+    private int matchTokenAt_@(state.Id)(Token token, ParserContext<T> context) throws ParserException {
         @foreach(var transition in state.Transitions)
         {
         @:if (@matchToken(transition.TokenType))
@@ -189,7 +172,7 @@ final class @Model.ParserClassName<T> {
 @foreach(var lookAheadHint in Model.RuleSet.LookAheadHints)
 {
 <text>
-    private boolean lookahead_@(lookAheadHint.Id)(ParserContext context) throws ParserException {
+    private boolean lookahead_@(lookAheadHint.Id)(ParserContext<T> context) throws ParserException {
         Token token;
         Queue<Token> queue = new ArrayDeque<Token>();
         boolean match = false;
@@ -230,8 +213,6 @@ final class @Model.ParserClassName<T> {
         void endRule(RuleType ruleType) throws ParserException;
 
         T getResult();
-
-        void reset(String uri);
     }
 
     interface TokenMatcher {
@@ -242,17 +223,17 @@ final class @Model.ParserClassName<T> {
         }
     }
 
-    static final class ParserContext {
+    static final class ParserContext<T> {
         final TokenScanner tokenScanner;
         final TokenMatcher tokenMatcher;
-        final Queue<Token> tokenQueue;
-        final Set<ParseError> errors;
+        final Builder<T> builder;
+        final Queue<Token> tokenQueue = new ArrayDeque<>();
+        final Set<ParseError> errors = new LinkedHashSet<>();
 
-        ParserContext(TokenScanner tokenScanner, TokenMatcher tokenMatcher, Queue<Token> tokenQueue, Set<ParseError> errors) {
+        ParserContext(TokenScanner tokenScanner, TokenMatcher tokenMatcher, Builder<T> builder) {
             this.tokenScanner = tokenScanner;
             this.tokenMatcher = tokenMatcher;
-            this.tokenQueue = tokenQueue;
-            this.errors = errors;
+            this.builder = builder;
         }
     }
 

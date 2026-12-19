@@ -21,9 +21,11 @@ import static java.util.Objects.requireNonNull;
 public final class GherkinDocumentParser {
 
     private final Parser<GherkinDocument> parser;
+    private final IdGenerator idGenerator;
 
     private GherkinDocumentParser(IdGenerator idGenerator) {
-        this.parser = new Parser<>(new GherkinDocumentBuilder(idGenerator));
+        this.idGenerator = idGenerator;
+        this.parser = new Parser<>();
     }
 
     public static Builder builder() {
@@ -54,7 +56,11 @@ public final class GherkinDocumentParser {
     }
 
     private GherkinDocument parse(String uri, String data) throws ParserException {
-        return parser.parse(uri, data);
+        return parser.parse(
+                new TokenScanner(uri, data),
+                new GherkinTokenMatcher(),
+                new GherkinDocumentBuilder(idGenerator, uri)
+        );
     }
 
     public static final class Builder {
