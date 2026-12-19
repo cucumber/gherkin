@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](http://semver.org).
 This document is formatted according to the principles of [Keep A CHANGELOG](http://keepachangelog.com).
 
 ## [Unreleased]
+
+## [43.1.2] - 2026-12-19
 ### Fixed
 - [Java] Reset comment between documents ([#792](https://github.com/cucumber/gherkin/pull/792))
 
@@ -983,7 +985,8 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 ### Changed
 - First release
 
-[Unreleased]: https://github.com/cucumber/gherkin/compare/v43.1.1...HEAD
+[Unreleased]: https://github.com/cucumber/gherkin/compare/v43.1.2...HEAD
+[43.1.2]: https://github.com/cucumber/gherkin/compare/v43.1.1...v43.1.2
 [43.1.1]: https://github.com/cucumber/gherkin/compare/v43.1.0...v43.1.1
 [43.1.0]: https://github.com/cucumber/gherkin/compare/v43.0.0...v43.1.0
 [43.0.0]: https://github.com/cucumber/gherkin/compare/v42.0.1...v43.0.0
