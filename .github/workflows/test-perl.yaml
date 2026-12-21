@@ -20,12 +20,6 @@ on:
 jobs:
   test-perl:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        perl-version:
-          - "5.14"
-          - "5.36"
-
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,7 +28,7 @@ jobs:
       - name: Setup Perl environment
         uses: shogo82148/actions-setup-perl@5ea674d4659deeadfc66a192e90a239404c012f2 # v1.44.6
         with:
-          perl-version: ${{ matrix.perl }}
+          perl-version: "5.44"
           install-modules-with: cpanm
           working-directory: perl
 
