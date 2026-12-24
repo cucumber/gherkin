@@ -569,3 +569,6 @@ See [Markdown with Gherkin](./MARKDOWN_WITH_GHERKIN.md).
 - [godog](https://github.com/cucumber/godog)
 - [pytest-bdd](https://github.com/pytest-dev/pytest-bdd)
 - [Reqnroll](https://reqnroll.net/)
+- [gplint](https://github.com/gplint/gplint) — Gherkin/Pickle linter; pair it with the
+  [GPLint VS Code extension](https://marketplace.visualstudio.com/items?itemName=qaclique.vscode-gplint)
+  for editor-time linting, showing errors as red squiggly lines as you write.
