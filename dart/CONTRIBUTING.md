@@ -29,7 +29,6 @@ dart pub publish --dry-run
 Run unit and acceptance tests with combined coverage:
 
 ```sh
-dart pub global activate coverage 1.15.0
 make coverage
 ```
 
