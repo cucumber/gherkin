@@ -38,7 +38,7 @@ if [[ -z "${uri:-}" ]]; then
   exit 1
 fi
 
-dart pub global run coverage:collect_coverage \
+dart run coverage:collect_coverage \
   --uri="$uri" --wait-paused --resume-isolates \
   --scope-output=cucumber_gherkin --out="$output" >&2
 wait "$child"

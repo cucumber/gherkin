@@ -26,5 +26,6 @@ dependencies:
   cucumber_messages: '>=34.0.2 <36.0.0'
 
 dev_dependencies:
+  coverage: 1.15.0
   lints: ^6.0.0
   test: ^1.31.0

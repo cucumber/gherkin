@@ -10,18 +10,21 @@ on:
     paths:
       - dart/**
       - testdata/**
+      - gherkin.berp
       - gherkin-languages.json
       - .github/**
   pull_request:
     paths:
       - dart/**
       - testdata/**
+      - gherkin.berp
       - gherkin-languages.json
       - .github/**
 
 jobs:
   test-dart:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -50,17 +53,20 @@ jobs:
       - name: Install dependencies
         run: dart pub get --enforce-lockfile
 
-      - name: Install coverage tools
-        run: dart pub global activate coverage 1.15.0
-
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze
-        run: dart analyze
+        run: dart analyze --fatal-infos
 
       - name: Test & validate combined coverage
         run: make coverage
 
       - name: Verify publishable package
         run: dart pub publish --dry-run
+
+      - name: Test with minimum cucumber_messages
+        if: matrix.os == 'ubuntu-latest' && matrix.dart == '3.8.0'
+        run: |
+          dart pub downgrade cucumber_messages
+          dart test
