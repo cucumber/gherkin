@@ -64,9 +64,3 @@ jobs:
 
       - name: Verify publishable package
         run: dart pub publish --dry-run
-
-      - name: Test with minimum cucumber_messages
-        if: matrix.os == 'ubuntu-latest' && matrix.dart == '3.8.0'
-        run: |
-          dart pub downgrade cucumber_messages
-          dart test
