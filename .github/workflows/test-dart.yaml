@@ -10,12 +10,14 @@ on:
     paths:
       - dart/**
       - testdata/**
+      - gherkin.berp
       - gherkin-languages.json
       - .github/**
   pull_request:
     paths:
       - dart/**
       - testdata/**
+      - gherkin.berp
       - gherkin-languages.json
       - .github/**
 
@@ -50,14 +52,11 @@ jobs:
       - name: Install dependencies
         run: dart pub get --enforce-lockfile
 
-      - name: Install coverage tools
-        run: dart pub global activate coverage 1.15.0
-
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze
-        run: dart analyze
+        run: dart analyze --fatal-infos
 
       - name: Test & validate combined coverage
         run: make coverage
