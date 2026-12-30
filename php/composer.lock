@@ -7034,16 +7034,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.59.0",
+            "version": "7.59.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "73074d412ce0be195ea9344a3130daefe54751eb"
+                "reference": "1b279315b2bf7afaefd27c6a642cf77a10d2ba37"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/73074d412ce0be195ea9344a3130daefe54751eb",
-                "reference": "73074d412ce0be195ea9344a3130daefe54751eb",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/1b279315b2bf7afaefd27c6a642cf77a10d2ba37",
+                "reference": "1b279315b2bf7afaefd27c6a642cf77a10d2ba37",
                 "shasum": ""
             },
             "require": {
@@ -7069,10 +7069,10 @@
                 "fidry/cpu-core-counter": "^1.4.1",
                 "netresearch/jsonmapper": "^5.0",
                 "nikic/php-parser": "^5.9",
-                "php-64bit": "~8.2.27 || ~8.3.16 || ~8.4.3 || ~8.5.0 || ~8.6.0",
+                "php-64bit": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
                 "psalm/plugin-laravel": "^4.22.7",
                 "psalm/plugin-mockery": "^1.3.2",
-                "psalm/plugin-phpunit": "^1.3.6",
+                "psalm/plugin-phpunit": "^0.22.2 || ^1.3.6",
                 "psalm/plugin-symfony": "^5.19",
                 "psalm/psalm-plugin-api": "0.5.10",
                 "sebastian/diff": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0",
@@ -7166,8 +7166,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-29T23:02:07+00:00",
-            "published-time": "2026-12-30T00:42:39+00:00"
+            "time": "2026-12-30T16:03:57+00:00",
+            "published-time": "2026-12-30T16:11:23+00:00"
         },
         {
             "name": "webmozart/assert",
