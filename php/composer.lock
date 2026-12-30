@@ -3077,33 +3077,34 @@
         },
         {
             "name": "psalm/plugin-phpunit",
-            "version": "1.5.0",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-phpunit.git",
-                "reference": "6ea2ec3c0f063fb7910dcd3446d15eab85e281d3"
+                "reference": "1d5a79ec07d253d8ac3b4d3a833d2db84983e52d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-phpunit/zipball/6ea2ec3c0f063fb7910dcd3446d15eab85e281d3",
-                "reference": "6ea2ec3c0f063fb7910dcd3446d15eab85e281d3",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-phpunit/zipball/1d5a79ec07d253d8ac3b4d3a833d2db84983e52d",
+                "reference": "1d5a79ec07d253d8ac3b4d3a833d2db84983e52d",
                 "shasum": ""
             },
             "require": {
                 "ext-simplexml": "*",
                 "php": ">=8.2",
                 "psalm/psalm-plugin-api": "^0.5.9",
-                "vimeo/psalm": "^7.49 || dev-master"
+                "vimeo/psalm": "^7.58 || dev-master"
             },
             "conflict": {
                 "phpspec/prophecy": "<1.20.0",
                 "phpspec/prophecy-phpunit": "<2.3.0",
-                "phpunit/phpunit": "<11.0"
+                "phpunit/phpunit": "<12.0"
             },
             "require-dev": {
+                "alies-dev/psalm-tester": "dev-feat/tester-1.1-adoption as 1.0.0",
                 "friendsofphp/php-cs-fixer": "^3.88",
                 "phpspec/prophecy-phpunit": "^2.5",
-                "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0"
+                "phpunit/phpunit": "^12.0 || ^13.0"
             },
             "type": "psalm-plugin",
             "extra": {
@@ -3134,8 +3135,8 @@
                 "issues": "https://github.com/psalm/psalm-plugin-phpunit/issues",
                 "source": "https://github.com/psalm/psalm-plugin-phpunit"
             },
-            "time": "2026-12-27T16:35:45+00:00",
-            "published-time": "2026-12-27T16:36:35+00:00"
+            "time": "2026-12-29T22:27:18+00:00",
+            "published-time": "2026-12-29T22:44:07+00:00"
         },
         {
             "name": "psalm/plugin-symfony",
