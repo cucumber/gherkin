@@ -71,18 +71,18 @@ Alternatively the underlying parser and compiler can be called directly.
 ```java
 try {
     var path = Path.of("../testdata/good/minimal.feature");
-    
+
     var sourceParser = SourceParser.builder().build();
     var source = sourceParser.parse(path);
-    
+
     var gherkinDocumentParser = GherkinDocumentParser.builder().build();
     var gherkinDocument = gherkinDocumentParser.parse(source);
-    
+
     var pickleCompiler = PickleCompiler.builder().build();
     var pickles = pickleCompiler.compile(gherkinDocument);
-    
+
     // Use source, gherkinDocument and pickles
-    
+
 } catch (ParserException e) {
     var parseErrors = e.getParseErrors();
 
@@ -127,11 +127,7 @@ const matcher = new GherkinClassicTokenMatcher(); // or GherkinInMarkdownTokenMa
 
 const parser = new Parser(builder, matcher);
 const gherkinDocument = parser.parse("Feature: ...");
-const pickles = compile(
-    gherkinDocument,
-    "uri_of_the_feature.feature",
-    uuidFn
-);
+const pickles = compile(gherkinDocument, "uri_of_the_feature.feature", uuidFn);
 ```
 
 #### Go
