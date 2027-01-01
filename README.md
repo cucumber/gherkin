@@ -63,8 +63,11 @@ transforms into Pickles.
 
 Most implementations provide a high-level _stream_ API that emits [Cucumber
 Messages](https://github.com/cucumber/messages) for accessing these data
-structures. This is the recommended interface for integrating the library.
-Alternatively the underlying parser and compiler can be called directly.
+structures. This is the recommended interface for integrating the library in to
+your application.
+
+Alternatively, consider using the [Gherkin CLI](https://github.com/cucumber/gherkin-cli)
+to parse, compile and format Gherkin Documents from the CLI.
 
 #### Java
 
