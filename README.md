@@ -58,41 +58,31 @@ for a new programming language. Our wish-list is (in no particular order):
 
 ## Usage
 
-Gherkin can be used either through its command line interface (CLI) or as a
-library.
+The Gherkin parser produces an abstract syntax tree (AST), which the compiler
+transforms into Pickles.
 
-It is designed to be used in conjunction with other tools such as Cucumber
-which consumes the output from the CLI or library as [Cucumber Messages](https://github.com/cucumber/messages).
-
-### Library
-
-Using the library is the preferred way to use Gherkin since it produces easily
-consumable AST and Pickle objects in-process without having to fork a CLI process
-or parse JSON.
-
-The library itself provides a _stream_ API, which is what the CLI is based on.
-This is the recommended way to use the library as it provides a high level API
-that is easy to use. See the CLI implementations to get an idea of how to use it.
-
-Alternatively, you can use the lower level parser and compiler. Some usage examples are below:
+Most implementations provide a high-level _stream_ API that emits [Cucumber
+Messages](https://github.com/cucumber/messages) for accessing these data
+structures. This is the recommended interface for integrating the library.
+Alternatively the underlying parser and compiler can be called directly.
 
 #### Java
 
 ```java
 try {
     var path = Path.of("../testdata/good/minimal.feature");
-    
+
     var sourceParser = SourceParser.builder().build();
     var source = sourceParser.parse(path);
-    
+
     var gherkinDocumentParser = GherkinDocumentParser.builder().build();
     var gherkinDocument = gherkinDocumentParser.parse(source);
-    
+
     var pickleCompiler = PickleCompiler.builder().build();
     var pickles = pickleCompiler.compile(gherkinDocument);
-    
+
     // Use source, gherkinDocument and pickles
-    
+
 } catch (ParserException e) {
     var parseErrors = e.getParseErrors();
 
@@ -137,11 +127,7 @@ const matcher = new GherkinClassicTokenMatcher(); // or GherkinInMarkdownTokenMa
 
 const parser = new Parser(builder, matcher);
 const gherkinDocument = parser.parse("Feature: ...");
-const pickles = compile(
-    gherkinDocument,
-    "uri_of_the_feature.feature",
-    uuidFn
-);
+const pickles = compile(gherkinDocument, "uri_of_the_feature.feature", uuidFn);
 ```
 
 #### Go
@@ -205,30 +191,6 @@ final envelopes = generateMessages('Feature: ...', 'uri_of_the_feature.feature')
 final pickles = envelopes
     .where((envelope) => envelope.pickle != null)
     .map((envelope) => envelope.pickle!);
-```
-
-### CLI
-
-The Gherkin CLI `gherkin` reads Gherkin source files (`.feature` files) and outputs
-[ASTs](#abstract-syntax-tree-ast) and [Pickles](#pickles).
-
-The `gherkin` program takes any number of files as arguments and prints the results
-to `STDOUT` as [Newline Delimited JSON](https://jsonlines.org).
-
-Each line is a JSON document that conforms to the [Cucumber Event Protocol](https://github.com/cucumber/messages).
-
-To try it out, just install Gherkin for your favourite language, and run it over the
-files in this repository:
-
-```console
-gherkin testdata/**/*.feature
-```
-
-Ndjson is easy to read for programs, but hard for people. To pretty print each JSON
-document you can pipe it to the [jq](https://stedolan.github.io/jq/) program:
-
-```console
-gherkin testdata/**/*.feature | jq
 ```
 
 ## Table cell escaping
@@ -417,13 +379,8 @@ Feature:
       | n |
 ```
 
-Using the [CLI](#cli) we can compile this into several pickle objects:
-
-```console
-gherkin testdata/good/readme_example.feature --no-source --no-ast | jq
-```
-
-Output:
+The compiler produces one Pickle for each row in the `Examples` tables. Each
+Pickle contains the expanded step text, inherited tags, and source locations:
 
 ```json
 {
