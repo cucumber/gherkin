@@ -43,8 +43,7 @@ final class TokenTest extends TestCase
         $line = $this->createMock(GherkinLine::class);
         $line->method('getLineText')->willReturn('TOKENVALUE');
 
-        $token1 = new Token($line, new Location(1, 2));
-        $token = $token1;
+        $token = new Token($line, new Location(1, 2));
 
         self::assertSame('TOKENVALUE', $token->getTokenValue());
     }
@@ -54,8 +53,7 @@ final class TokenTest extends TestCase
         $line = $this->createMock(GherkinLine::class);
         $line->method('getLineText')->willReturn('TOKENVALUE');
 
-        $token1 = new Token($line, new Location(1, 2));
-        $token = $token1;
+        $token = new Token($line, new Location(1, 2));
 
         $token->match(
             TokenType::Other,
@@ -68,12 +66,12 @@ final class TokenTest extends TestCase
         );
 
         self::assertSame(TokenType::Other, $token->match?->tokenType);
-        self::assertEquals((new GherkinDialectProvider())->getDefaultDialect(), $token->match?->gherkinDialect);
-        self::assertSame(1, $token->match?->indent);
-        self::assertSame('keyword', $token->match?->keyword);
-        self::assertSame(KeywordType::UNKNOWN, $token->match?->keywordType);
-        self::assertSame('text', $token->match?->text);
-        self::assertEquals([new GherkinLineSpan(1, 'foo')], $token->match?->items);
+        self::assertEquals((new GherkinDialectProvider())->getDefaultDialect(), $token->match->gherkinDialect);
+        self::assertSame(1, $token->match->indent);
+        self::assertSame('keyword', $token->match->keyword);
+        self::assertSame(KeywordType::UNKNOWN, $token->match->keywordType);
+        self::assertSame('text', $token->match->text);
+        self::assertEquals([new GherkinLineSpan(1, 'foo')], $token->match->items);
     }
 
     public function testItPopulatesMatchedLocationWithIndentColumnWhenMatched(): void
@@ -81,8 +79,7 @@ final class TokenTest extends TestCase
         $line = $this->createMock(GherkinLine::class);
         $line->method('getLineText')->willReturn('TOKENVALUE');
 
-        $token1 = new Token($line, new Location(1, 100));
-        $token = $token1;
+        $token = new Token($line, new Location(1, 100));
 
         $token->match(
             TokenType::Other,
