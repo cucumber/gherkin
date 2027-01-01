@@ -51,8 +51,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_FeatureLine($token));
         self::assertSame(TokenType::FeatureLine, $token->match?->tokenType);
-        self::assertSame('Feature', $token->match?->keyword);
-        self::assertSame('Feature Title', $token->match?->text);
+        self::assertSame('Feature', $token->match->keyword);
+        self::assertSame('Feature Title', $token->match->text);
     }
 
     public function testItDoesNotMatchEmptyForNonEmpty(): void
@@ -77,8 +77,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_BackgroundLine($token));
         self::assertSame(TokenType::BackgroundLine, $token->match?->tokenType);
-        self::assertSame('Background', $token->match?->keyword);
-        self::assertSame('Background Title', $token->match?->text);
+        self::assertSame('Background', $token->match->keyword);
+        self::assertSame('Background Title', $token->match->text);
     }
 
     public function testItDoesNotMatchScenarioLineForNonScenario(): void
@@ -95,8 +95,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_ScenarioLine($token));
         self::assertSame(TokenType::ScenarioLine, $token->match?->tokenType);
-        self::assertSame('Scenario', $token->match?->keyword);
-        self::assertSame('Scenario Title', $token->match?->text);
+        self::assertSame('Scenario', $token->match->keyword);
+        self::assertSame('Scenario Title', $token->match->text);
     }
 
     public function testItMatchesScenarioOutLine(): void
@@ -105,8 +105,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_ScenarioLine($token));
         self::assertSame(TokenType::ScenarioLine, $token->match?->tokenType);
-        self::assertSame('Scenario Outline', $token->match?->keyword);
-        self::assertSame('Scenario Title', $token->match?->text);
+        self::assertSame('Scenario Outline', $token->match->keyword);
+        self::assertSame('Scenario Title', $token->match->text);
     }
 
     public function testItDoesNotMatchRuleLineForNonRule(): void
@@ -123,8 +123,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_RuleLine($token));
         self::assertSame(TokenType::RuleLine, $token->match?->tokenType);
-        self::assertSame('Rule', $token->match?->keyword);
-        self::assertSame('Rule Title', $token->match?->text);
+        self::assertSame('Rule', $token->match->keyword);
+        self::assertSame('Rule Title', $token->match->text);
     }
 
     public function testItDoesNotMatchExamplesLineForNonExamples(): void
@@ -141,8 +141,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_ExamplesLine($token));
         self::assertSame(TokenType::ExamplesLine, $token->match?->tokenType);
-        self::assertSame('Examples', $token->match?->keyword);
-        self::assertSame('Example Title', $token->match?->text);
+        self::assertSame('Examples', $token->match->keyword);
+        self::assertSame('Example Title', $token->match->text);
     }
 
     public function testItDoesNotMatchTableRowWhenFirstCharIsNotPipe(): void
@@ -162,7 +162,7 @@ final class TokenMatcherTest extends TestCase
         self::assertEquals([
             new GherkinLineSpan(4, 'one'),
             new GherkinLineSpan(10, 'two'),
-        ], $token->match?->items);
+        ], $token->match->items);
     }
 
     public function testItDoesNotMatchStepWhenFirstWordIsNotKeyword(): void
@@ -179,9 +179,9 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_StepLine($token));
         self::assertSame(TokenType::StepLine, $token->match?->tokenType);
-        self::assertSame('Given ', $token->match?->keyword);
-        self::assertSame(KeywordType::CONTEXT, $token->match?->keywordType);
-        self::assertSame('I have a cucumber', $token->match?->text);
+        self::assertSame('Given ', $token->match->keyword);
+        self::assertSame(KeywordType::CONTEXT, $token->match->keywordType);
+        self::assertSame('I have a cucumber', $token->match->text);
     }
 
     public function testItMatchesEmpty(): void
@@ -206,7 +206,7 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_Comment($token));
         self::assertSame(TokenType::Comment, $token->match?->tokenType);
-        self::assertSame(0, $token->match?->indent);
+        self::assertSame(0, $token->match->indent);
     }
 
     public function testItDoesNotMatchDocstringSeparatorIfNoSeparatorIsThere(): void
@@ -223,8 +223,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_DocStringSeparator($token));
         self::assertSame(TokenType::DocStringSeparator, $token->match?->tokenType);
-        self::assertSame('json', $token->match?->text);
-        self::assertSame('"""', $token->match?->keyword);
+        self::assertSame('json', $token->match->text);
+        self::assertSame('"""', $token->match->keyword);
     }
 
     public function testItMatchesAlternativeDocstringSeparator(): void
@@ -233,8 +233,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_DocStringSeparator($token));
         self::assertSame(TokenType::DocStringSeparator, $token->match?->tokenType);
-        self::assertSame('json', $token->match?->text);
-        self::assertSame('```', $token->match?->keyword);
+        self::assertSame('json', $token->match->text);
+        self::assertSame('```', $token->match->keyword);
     }
 
     public function testItMatchesClosingRegularDocstringSeparator(): void
@@ -246,8 +246,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_DocStringSeparator($token));
         self::assertSame(TokenType::DocStringSeparator, $token->match?->tokenType);
-        self::assertSame('', $token->match?->text);
-        self::assertSame('"""', $token->match?->keyword);
+        self::assertSame('', $token->match->text);
+        self::assertSame('"""', $token->match->keyword);
     }
 
     public function testItDoesNotMatchMismatchedClosingDocstringSeparator(): void
@@ -270,8 +270,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_DocStringSeparator($token));
         self::assertSame(TokenType::DocStringSeparator, $token->match?->tokenType);
-        self::assertSame('', $token->match?->text);
-        self::assertSame('```', $token->match?->keyword);
+        self::assertSame('', $token->match->text);
+        self::assertSame('```', $token->match->keyword);
     }
 
     public function testItMatchesOtherPreservingIndent(): void
@@ -280,8 +280,8 @@ final class TokenMatcherTest extends TestCase
 
         self::assertTrue($this->tokenMatcher->match_Other($token));
         self::assertSame(TokenType::Other, $token->match?->tokenType);
-        self::assertSame('  Arbitrary text', $token->match?->text);
-        self::assertSame(0, $token->match?->indent);
+        self::assertSame('  Arbitrary text', $token->match->text);
+        self::assertSame(0, $token->match->indent);
     }
 
     public function testItMatchesOtherWithIndentRemovedInsideDocstring(): void
@@ -292,8 +292,8 @@ final class TokenMatcherTest extends TestCase
         $token = $this->createTokenWithContents('   Arbitrary text');
         self::assertTrue($this->tokenMatcher->match_Other($token));
         self::assertSame(TokenType::Other, $token->match?->tokenType);
-        self::assertSame('Arbitrary text', $token->match?->text);
-        self::assertSame(0, $token->match?->indent);
+        self::assertSame('Arbitrary text', $token->match->text);
+        self::assertSame(0, $token->match->indent);
     }
 
     public function testItUnescapesAlternativeDocstringSeparatorInsideDocstring(): void
@@ -304,8 +304,8 @@ final class TokenMatcherTest extends TestCase
         $token = $this->createTokenWithContents('    \\`\\`\\`');
         self::assertTrue($this->tokenMatcher->match_Other($token));
         self::assertSame(TokenType::Other, $token->match?->tokenType);
-        self::assertSame('```', $token->match?->text);
-        self::assertSame(0, $token->match?->indent);
+        self::assertSame('```', $token->match->text);
+        self::assertSame(0, $token->match->indent);
     }
 
     public function testItUnescapesRegularDocstringSeparatorInsideDocstring(): void
@@ -316,8 +316,8 @@ final class TokenMatcherTest extends TestCase
         $token = $this->createTokenWithContents('    \\"\\"\\"');
         self::assertTrue($this->tokenMatcher->match_Other($token));
         self::assertSame(TokenType::Other, $token->match?->tokenType);
-        self::assertSame('"""', $token->match?->text);
-        self::assertSame(0, $token->match?->indent);
+        self::assertSame('"""', $token->match->text);
+        self::assertSame(0, $token->match->indent);
     }
 
     public function testItDoesNotMatchTagsWhenLineDoesNotStartWithAt(): void
@@ -339,7 +339,7 @@ final class TokenMatcherTest extends TestCase
                 new GherkinLineSpan(3, '@foo'),
                 new GherkinLineSpan(8, '@bar'),
             ],
-            $token->match?->items,
+            $token->match->items,
         );
     }
 

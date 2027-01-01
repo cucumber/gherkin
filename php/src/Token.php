@@ -37,7 +37,14 @@ final class Token
     }
 
     /**
+     * @param TokenType $matchedType
+     * @param GherkinDialect $gherkinDialect
+     * @param int $indent
+     * @param string $keyword
+     * @param KeywordType|null $keywordType
+     * @param string $text
      * @param list<GherkinLineSpan> $items
+     * @return void
      */
     public function match(
         TokenType $matchedType,
