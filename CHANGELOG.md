@@ -13,6 +13,7 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 
 ### Fixed
 - [c] Fix crash on an empty DocString in a Scenario Outline, and include its empty `content` in the AST ([#776](https://github.com/cucumber/gherkin/issues/776))
+- [Elixir] Fix crash on an empty DocString ([#813](https://github.com/cucumber/gherkin/pull/813))
 
 ## [43.1.2] - 2026-12-19
 ### Fixed

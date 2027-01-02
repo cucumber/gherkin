@@ -101,12 +101,7 @@ defmodule CucumberGherkin.AstBuilder do
     content =
       node
       |> AstNode.get_tokens(Other)
-      |> Enum.reduce([], fn line_token, token_acc ->
-        [line_token.matched_text, "\n" | token_acc]
-      end)
-      |> Enum.reverse()
-      |> tl()
-      |> Enum.join("")
+      |> Enum.map_join("\n", & &1.matched_text)
 
     loc = Token.get_location(separator_token)
 
