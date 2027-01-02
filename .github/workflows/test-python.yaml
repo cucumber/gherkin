@@ -29,9 +29,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Boundary test supported Python versions due to CI limitations
         python-version:
-          - "3.14"
-          - "3.13"
+          - "3.15"
+          - "3.11"
     defaults:
       run:
         working-directory: python
