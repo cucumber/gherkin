@@ -11,6 +11,10 @@ This document is formatted according to the principles of [Keep A CHANGELOG](htt
 - [.NET] Test, benchmark and code generation tooling now use .NET 10, as .NET 8 and .NET 9 are out of support. Tests no longer run on .NET Framework 4.7.2. ([#785](https://github.com/cucumber/gherkin/pull/785))
 - [dart] require Dart 3.9 ([#807](https://github.com/cucumber/gherkin/pull/807))
 
+### Fixed
+- [c] Fix crash on an empty DocString in a Scenario Outline, and include its empty `content` in the AST ([#776](https://github.com/cucumber/gherkin/issues/776))
+- [Elixir] Fix crash on an empty DocString ([#813](https://github.com/cucumber/gherkin/pull/813))
+
 ## [43.1.2] - 2026-12-19
 ### Fixed
 - [Java] Reset comment between documents ([#792](https://github.com/cucumber/gherkin/pull/792))

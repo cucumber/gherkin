@@ -1,0 +1,14 @@
+(1:1)FeatureLine:()Feature/Scenario Outline with an empty docstring/
+(2:1)Empty://
+(3:1)ScenarioLine:()Scenario Outline/<what> without content/
+(4:5)StepLine:(Context)Given /an empty docstring:/
+(5:5)DocStringSeparator:()"""//
+(6:5)DocStringSeparator:()"""//
+(7:5)StepLine:(Conjunction)And /an empty docstring with a media type:/
+(8:5)DocStringSeparator:()"""/<type>/
+(9:5)DocStringSeparator:()"""//
+(10:1)Empty://
+(11:1)ExamplesLine:()Examples//
+(12:3)TableRow://5:what,15:type
+(13:3)TableRow://5:Nothing,15:text
+EOF
