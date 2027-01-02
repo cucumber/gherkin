@@ -7,7 +7,6 @@ dist/
 build/
 venv/
 .venv/
-.tox/
 .coverage
 .coverage.*
 *.egg-info/
