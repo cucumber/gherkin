@@ -210,13 +210,18 @@ static const PickleString* create_pickle_string(const Step* step, const TableRow
         return PickleString_new(argumentIndex, doc_string->content, doc_string->media_type);
     }
 
-    const wchar_t* expanded_text = create_expanded_text(doc_string->content, example_header, body_row);
+    const wchar_t* expanded_text = 0;
+    if(doc_string->content){
+        expanded_text = create_expanded_text(doc_string->content, example_header, body_row);
+    }
     const wchar_t* expanded_media_type = 0;
     if(doc_string->media_type){
         expanded_media_type = create_expanded_text(doc_string->media_type, example_header, body_row);
     }
     const PickleString* pickle_string = PickleString_new(argumentIndex, expanded_text, expanded_media_type);
-    free((void*)expanded_text);
+    if(expanded_text != 0){
+        free((void*)expanded_text);
+    }
     if(expanded_media_type != 0){
         free((void*)expanded_media_type);
     }

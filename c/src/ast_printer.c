@@ -80,11 +80,11 @@ static void print_doc_string(FILE* file, const DocString* doc_string) {
         PrintUtilities_print_json_string(file, doc_string->media_type);
         fprintf(file, "\"");
     }
+    fprintf(file, ",\"content\":\"");
     if (doc_string->content) {
-        fprintf(file, ",\"content\":\"");
         PrintUtilities_print_json_string(file, doc_string->content);
-        fprintf(file, "\"");
     }
+    fprintf(file, "\"");
     fprintf(file, "}");
 }
 
