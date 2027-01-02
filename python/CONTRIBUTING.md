@@ -1,45 +1,59 @@
 # Contributing
 
-Thank you for your interest in contributing to `gherkin-official`, the official Python parser implementation for Gherkin! This guide will help you get set up and understand our development workflow. Make sure to read the [language-agnostic contributing guidelines](https://github.com/cucumber/gherkin/blob/3322dba1bff0ffd94ad32c25be96c0af6af898a6/CONTRIBUTING.md) before proceeding.
+Thank you for your interest in contributing to `gherkin-official`, the official Python parser implementation for Gherkin! This guide will help you get set up and understand our development workflow. Make sure to read the [language-agnostic contributing guidelines](../CONTRIBUTING.md) before proceeding.
 
 ## 🚀 Quick Start
 
-Using [`uv`](https://docs.astral.sh/uv/) is recommended for contributing with this project, though you can also install dependencies via `pip` (use `pip install . --group dev` with v25.1+) or your preferred tool.
-
-First change to the directory containing the Python implementation and install development dependencies.
+Install [`uv`](https://docs.astral.sh/uv/), then set up the project and its pre-commit hooks. Run all commands in this guide from the `python` directory.
 
 ```console
 cd python
 uv sync
-```
-
-At the root of the repository, install pre-commit hooks to automatically validate linting and formatting of your Python code with every commit.
-
-```console
-cd ..
 uv run pre-commit install
 ```
 
-Unit tests can run via `pytest`.
+The hooks lint, format and type check your Python changes on every commit.
+
+## 🧪 Testing
+
+The unit tests can be run through `pytest`.
 
 ```console
 uv run pytest
 ```
 
-## 🧪 Running across Python versions
-
-Tests and linting can be validating across supported Python versions through [`tox`](https://tox.wiki/) - preferably via [`tox-uv`](https://github.com/tox-dev/tox-uv).
+The acceptance tests - which compare the output with the shared `testdata` - can be run through `make` and require `jq`.
 
 ```console
-# Run unit tests on all supported Python versions
-tox
+make acceptance
+```
 
-# Test on a specific Python version
-tox -e py312
+Continuous integration tests the oldest and newest supported Python versions. Specific Python versions can be tested locally using `uv`.
 
-# Run test coverage
-tox -e coverage
+```console
+uv run --isolated --python 3.12 pytest
+```
 
-# Run linting and formatting
-tox -e lint
+Measure test coverage by using `pycoverage` with `pytest`.
+
+```console
+uv run coverage run -m pytest
+uv run coverage combine
+uv run coverage report
+```
+
+## 🧹 Linting, formatting and type checking
+
+Run all the hooks on-demand without committing.
+
+```console
+uv run pre-commit run --all-files
+```
+
+## ⚙️ Changing the parser
+
+`src/gherkin/parser.py` is generated, so do not edit it directly. Edit `gherkin-python.razor`, or `gherkin.berp` in the repository root for grammar changes, then regenerate it. This requires `berp`; see [generating parsers](../CONTRIBUTING.md#generating-parsers) to install it or otherwise use the Docker image.
+
+```console
+make generate
 ```

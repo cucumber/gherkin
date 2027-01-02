@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Sequence
-from typing import Any, NotRequired, TypedDict, cast, overload
-
-from typing_extensions import TypeIs
+from typing import Any, NotRequired, TypedDict, TypeGuard, cast, overload
 
 from gherkin.parser_types import (
     BackgroundEnvelope,
@@ -83,15 +81,15 @@ class Pickle(TypedDict):
     uri: str
 
 
-def is_background_container(container: Envelope) -> TypeIs[BackgroundEnvelope]:
+def is_background_container(container: Envelope) -> TypeGuard[BackgroundEnvelope]:
     return "background" in container
 
 
-def is_rule_container(container: Envelope) -> TypeIs[RuleEnvelope]:
+def is_rule_container(container: Envelope) -> TypeGuard[RuleEnvelope]:
     return "rule" in container
 
 
-def is_scenario_container(container: Envelope) -> TypeIs[ScenarioEnvelope]:
+def is_scenario_container(container: Envelope) -> TypeGuard[ScenarioEnvelope]:
     return "scenario" in container
 
 

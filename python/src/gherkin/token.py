@@ -3,7 +3,7 @@ from .parser_types import Location
 
 
 class Token:
-    def __init__(self, gherkin_line: GherkinLine, location: Location):
+    def __init__(self, gherkin_line: GherkinLine, location: Location) -> None:
         self.line = gherkin_line
         self.location = location
 
