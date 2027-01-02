@@ -2,7 +2,7 @@
 # See https://pre-commit.com/hooks.html for more hooks
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 73b0f6d59bbfcb75e17a4653d581c9dfaca13969 # frozen: v0.12.5
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # frozen: v0.17.8
     hooks:
       - id: ruff-check
         files: "^python/"
@@ -16,7 +16,7 @@ repos:
         # Leave the local virtual environment and lock file untouched
         args: [--project, python, --isolated]
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 2a7c5cc44508119d0935b71797f61725c41af307 # frozen: 0.8.3
+    rev: 9c045ec19dc98040ec6b39dc18b1939e9640187a # frozen: 0.14.0
     hooks:
       # Ensure the uv lock file is up to date
       - id: uv-lock

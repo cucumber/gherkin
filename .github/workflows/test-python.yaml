@@ -15,11 +15,13 @@ on:
       - python/**
       - testdata/**
       - .github/**
+      - .pre-commit-config.yaml
   pull_request:
     paths:
       - python/**
       - testdata/**
       - .github/**
+      - .pre-commit-config.yaml
 
 jobs:
   test-python:

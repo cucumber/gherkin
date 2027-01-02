@@ -78,18 +78,16 @@ include = ["src"]
 extend-select = [
   "ANN",
   "B",
-  "C4",
   "COM",
+  "E4",
+  "E7",
   "FURB",
-  "I",
   "ISC",
   "N",
   "PERF",
-  "PIE",
   "PTH",
   "RET",
   "TID",
-  "UP",
 ]
 
 [tool.ruff.lint.extend-per-file-ignores]
@@ -101,9 +99,6 @@ extend-select = [
 "src/gherkin/token_matcher*.py" = ["N"]
 # Nested `if` statements a result of parser generation method
 "src/gherkin/parser.py" = ["N", "SIM102"]
-# Require a refactor to use context managers
-"src/gherkin/token_scanner.py" = ["SIM115"]
-"src/gherkin/stream/source_events.py" = ["SIM115"]
 
 [tool.coverage.run]
 source = ["gherkin"]
