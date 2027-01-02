@@ -7116,16 +7116,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.62.0",
+            "version": "7.63.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "d8dcdb7920717d7187872ded83f5a4bafadbcd9c"
+                "reference": "cc3d5e2d7bf027e434ebe3213cbec9648f962c36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/d8dcdb7920717d7187872ded83f5a4bafadbcd9c",
-                "reference": "d8dcdb7920717d7187872ded83f5a4bafadbcd9c",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/cc3d5e2d7bf027e434ebe3213cbec9648f962c36",
+                "reference": "cc3d5e2d7bf027e434ebe3213cbec9648f962c36",
                 "shasum": ""
             },
             "require": {
@@ -7248,8 +7248,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2027-01-01T00:38:11+00:00",
-            "published-time": "2027-01-01T00:46:12+00:00"
+            "time": "2027-01-02T00:14:19+00:00",
+            "published-time": "2027-01-02T00:40:40+00:00"
         },
         {
             "name": "webmozart/assert",
