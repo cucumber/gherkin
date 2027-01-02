@@ -11,9 +11,7 @@ requires-python = ">=3.11"
 authors = [
     { name = "Cucumber Ltd and Björn Rasmusson", email = "cukes@googlegroups.com" }
 ]
-dependencies = [
-  "typing_extensions>=4",
-]
+dependencies = []
 keywords = ["gherkin", "cucumber", "bdd"]
 license = "MIT"
 license-files = [
